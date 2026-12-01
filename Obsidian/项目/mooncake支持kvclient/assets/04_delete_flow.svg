@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1362.0 1192.0" width="1362" height="1192" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+<marker id="arrow_4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1362.0" height="1192.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#d97706" stroke="#d97706" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">删除路径执行时序（Client::Remove / BatchRemove）</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">三阶段分层视角：外存脱离租约前置删除 -&gt; 原生按 force 租约删除 -&gt; 外存 Wait 排空并保持原生返回</text>
+<rect x="10.0" y="158.0" width="1280.0" height="412.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="178.0" rx="12.0" ry="12.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="179.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<text x="54.0" y="180.9" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段一：外存独立异步删除（脱离原生租约）</text>
+<rect x="10.0" y="590.0" width="1280.0" height="118.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="610.0" rx="12.0" ry="12.0" fill="#d97706" stroke="#d97706" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="611.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<text x="54.0" y="612.9" fill="#92400e" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段二：原生 Master 删除（按 force 检查读租约）</text>
+<rect x="10.0" y="728.0" width="1280.0" height="314.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="748.0" rx="12.0" ry="12.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="749.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<text x="54.0" y="750.9" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段三：外存 Wait 排空与原生结果返回</text>
+<rect x="24.5" y="92.0" width="211.0" height="46.0" rx="11.5" ry="11.5" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00"/>
+<text x="130.0" y="117.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">调用方 / RealClient</text>
+<polyline points="130.0,144.0 130.0,1120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="304.0" y="92.0" width="172.0" height="46.0" rx="11.5" ry="11.5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="390.0" y="117.7" fill="#1e3a8a" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">C++ Client</text>
+<polyline points="390.0,144.0 390.0,1120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="568.0" y="92.0" width="184.0" height="46.0" rx="11.5" ry="11.5" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="660.0" y="117.7" fill="#065f46" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">KvClientBackend</text>
+<polyline points="660.0,144.0 660.0,1120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="844.0" y="92.0" width="172.0" height="46.0" rx="11.5" ry="11.5" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="930.0" y="117.7" fill="#065f46" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">KVClient SDK</text>
+<polyline points="930.0,144.0 930.0,1120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="1102.0" y="92.0" width="176.0" height="46.0" rx="11.5" ry="11.5" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="1190.0" y="117.7" fill="#92400e" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">原生 Master</text>
+<polyline points="1190.0,144.0 1190.0,1120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="280.0" y="382.0" width="750.0" height="172.0" rx="0.0" ry="0.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" opacity="0.85" stroke-dasharray="8 6"/>
+<text x="292.0" y="401.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">alt 外存删除提交成功</text>
+<polyline points="280.0,470.0 1030.0,470.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="292.0" y="489.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">else 提交失败（记录 WARNING，不阻断原生删除）</text>
+<rect x="280.0" y="776.0" width="750.0" height="204.0" rx="0.0" ry="0.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" opacity="0.85" stroke-dasharray="8 6"/>
+<text x="292.0" y="795.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">opt 持有有效外存删除任务句柄（CompleteExternalRemove 排空）</text>
+<polyline points="130.0,224.0 390.0,224.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<text x="260.0" y="211.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1. Remove(key, force) / BatchRemove(keys, force)</text>
+<polyline points="390.0,268.0 660.0,268.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="525.0" y="255.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2. BatchRemoveAsync(keys)（脱离原生租约独立提交）</text>
+<polyline points="660.0,294.0 708.0,294.0 708.0,320.0 660.0,320.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="718.0" y="303.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">3. 逐项转换 kv::CacheKey::FromString(keys[i])</text>
+<polyline points="660.0,358.0 930.0,358.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="345.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">4. DeleteAsync(sdk_keys, task, io_options_)</text>
+<polyline points="930.0,426.0 660.0,426.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="413.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5a. OK + taskId</text>
+<polyline points="660.0,456.0 390.0,456.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="525.0" y="443.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">6a. 返回 TaskHandle</text>
+<polyline points="930.0,514.0 660.0,514.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_4)"/>
+<text x="795.0" y="501.5" fill="#e11d48" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5b. 提交失败 status</text>
+<polyline points="660.0,542.0 390.0,542.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_4)"/>
+<text x="525.0" y="529.5" fill="#e11d48" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">6b. ErrorCode</text>
+<polyline points="390.0,650.0 1190.0,650.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<text x="790.0" y="637.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">7. master_client_.Remove / BatchRemove(keys, force)</text>
+<polyline points="1190.0,690.0 390.0,690.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_3)"/>
+<text x="790.0" y="677.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">8. 原生删除结果（按 force 检查读租约）</text>
+<polyline points="390.0,838.0 660.0,838.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="525.0" y="825.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">9. CompleteExternalRemove -&gt; Wait(task, output)</text>
+<polyline points="660.0,874.0 930.0,874.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="861.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">10. Wait(task, 0, result) + WaitForKeyResults</text>
+<polyline points="660.0,910.0 390.0,910.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="525.0" y="897.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">11. 外存逐 key 删除状态</text>
+<polyline points="390.0,934.0 438.0,934.0 438.0,960.0 390.0,960.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_4)"/>
+<text x="448.0" y="943.5" fill="#e11d48" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">12. 失败条目记 WARNING，不覆写原生结果</text>
+<polyline points="390.0,1020.0 130.0,1020.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_1)"/>
+<text x="260.0" y="1007.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">13. 返回原生 Master 删除结果</text>
+<rect x="10.0" y="1060.0" width="1280.0" height="54.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="24.0" y="1088.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">行为约定：force 仅控制原生 Master 租约检查，外存不感知原生租约；无论 force 取值或外存是否失败，最终返回值严格保持原生语义。</text>
+</svg>

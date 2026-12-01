@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1362.0 1416.0" width="1362" height="1416" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+<marker id="arrow_4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1362.0" height="1416.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">非 Session 写入时序（Client::Put / BatchPut）</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">三阶段分层视角：外存前置提交 -&gt; 原生并发写入 -&gt; Wait 排空与结果收敛（实线调用，虚线返回，红色错误）</text>
+<rect x="10.0" y="158.0" width="1280.0" height="560.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="178.0" rx="12.0" ry="12.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="179.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<text x="54.0" y="180.9" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段一：参数校验与外存前置异步提交</text>
+<rect x="10.0" y="738.0" width="1280.0" height="118.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="758.0" rx="12.0" ry="12.0" fill="#d97706" stroke="#d97706" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="759.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<text x="54.0" y="760.9" fill="#92400e" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段二：原生路径并发写入（与外存 I/O 重叠）</text>
+<rect x="10.0" y="876.0" width="1280.0" height="390.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
+<ellipse cx="34.0" cy="896.0" rx="12.0" ry="12.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="34.0" y="897.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<text x="54.0" y="898.9" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段三：Wait 排空与按 Key 结果收敛</text>
+<rect x="24.5" y="92.0" width="211.0" height="46.0" rx="11.5" ry="11.5" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00"/>
+<text x="130.0" y="117.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">调用方 / RealClient</text>
+<polyline points="130.0,144.0 130.0,1344.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="304.0" y="92.0" width="172.0" height="46.0" rx="11.5" ry="11.5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="390.0" y="117.7" fill="#1e3a8a" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">C++ Client</text>
+<polyline points="390.0,144.0 390.0,1344.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="568.0" y="92.0" width="184.0" height="46.0" rx="11.5" ry="11.5" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="660.0" y="117.7" fill="#065f46" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">KvClientBackend</text>
+<polyline points="660.0,144.0 660.0,1344.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="844.0" y="92.0" width="172.0" height="46.0" rx="11.5" ry="11.5" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="930.0" y="117.7" fill="#065f46" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">KVClient SDK</text>
+<polyline points="930.0,144.0 930.0,1344.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="1100.5" y="92.0" width="179.0" height="46.0" rx="11.5" ry="11.5" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="1190.0" y="117.7" fill="#92400e" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">原生 Master + TE</text>
+<polyline points="1190.0,144.0 1190.0,1344.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="280.0" y="444.0" width="750.0" height="256.0" rx="0.0" ry="0.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" opacity="0.85" stroke-dasharray="8 6"/>
+<text x="292.0" y="463.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">alt 外存装配有效且提交成功</text>
+<polyline points="280.0,592.0 1030.0,592.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="292.0" y="611.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">else 提交失败（或全部 key 本地校验失败返回已完成句柄）</text>
+<rect x="280.0" y="924.0" width="750.0" height="236.0" rx="0.0" ry="0.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" opacity="0.85" stroke-dasharray="8 6"/>
+<text x="292.0" y="943.5" fill="#475569" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">opt 持有有效外存任务句柄（无论原生成功、失败或早退均须 Wait）</text>
+<polyline points="130.0,224.0 390.0,224.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<text x="260.0" y="211.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1. Put / BatchPut(keys, slices, config)</text>
+<polyline points="390.0,252.0 438.0,252.0 438.0,278.0 390.0,278.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="448.0" y="261.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">2. 前置校验参数与 checksum</text>
+<text x="448.0" y="277.1" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">   校验失败直接返回，不写外存</text>
+<polyline points="390.0,326.0 660.0,326.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="525.0" y="313.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3. BatchPutAsync(keys, sources)</text>
+<polyline points="660.0,352.0 708.0,352.0 708.0,378.0 660.0,378.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="718.0" y="361.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">4. BuildStoreEntries：按序映射 KVBuffer</text>
+<text x="718.0" y="377.1" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">   查已注册内存快照，单 key 原子回退</text>
+<polyline points="660.0,422.0 930.0,422.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="409.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5. StoreAsync(entries, task, io_options_)</text>
+<polyline points="930.0,492.0 660.0,492.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="479.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">6a. OK + taskId</text>
+<polyline points="660.0,516.0 708.0,516.0 708.0,542.0 660.0,542.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="718.0" y="525.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">7. 封装 Completion(task, indices, results)</text>
+<polyline points="660.0,574.0 390.0,574.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="525.0" y="561.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">8a. 返回 TaskHandle</text>
+<polyline points="930.0,640.0 660.0,640.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_4)"/>
+<text x="795.0" y="627.5" fill="#e11d48" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">6b. 提交失败 status</text>
+<polyline points="660.0,680.0 390.0,680.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_4)"/>
+<text x="525.0" y="667.5" fill="#e11d48" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">8b. ErrorCode（记录 WARNING，继续原生写）</text>
+<polyline points="390.0,798.0 1190.0,798.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<text x="790.0" y="785.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">9. 原生 Put / BatchPut：PutStart -&gt; Transfer -&gt; PutEnd / PutRevoke</text>
+<polyline points="1190.0,838.0 390.0,838.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_3)"/>
+<text x="790.0" y="825.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">10. 原生逐 key 结果 / ErrorCode</text>
+<polyline points="390.0,986.0 660.0,986.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="525.0" y="973.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">11. CompleteExternalPut -&gt; Wait(task, output)</text>
+<polyline points="660.0,1022.0 930.0,1022.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="1009.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">12. Wait(task, 0, result)（使用 SDK 默认超时）</text>
+<polyline points="930.0,1058.0 660.0,1058.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="795.0" y="1045.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">13. TaskResult (status + entryStatus[])</text>
+<polyline points="660.0,1080.0 708.0,1080.0 708.0,1106.0 660.0,1106.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<text x="718.0" y="1089.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">14. WaitForKeyResults：多 entry 归约单 key</text>
+<text x="718.0" y="1105.1" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">    Any-Failure-Wins；长度不匹配判 RPC_FAIL</text>
+<polyline points="660.0,1144.0 390.0,1144.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
+<text x="525.0" y="1131.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">15. 外存逐 key 结果</text>
+<polyline points="390.0,1182.0 438.0,1182.0 438.0,1208.0 390.0,1208.0" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<text x="448.0" y="1191.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">16. 按 key 收敛：外存成功覆写为 OK</text>
+<text x="448.0" y="1207.1" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">    双败保留原生 ErrorCode 并记告警</text>
+<polyline points="390.0,1246.0 130.0,1246.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_1)"/>
+<text x="260.0" y="1233.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">17. 返回逐 key 最终结果</text>
+<rect x="10.0" y="1284.0" width="1280.0" height="54.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="24.0" y="1312.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">关键保障：返回前两路均已完成 Wait，源 buffer 在调用返回前保持有效且不可修改；原生失败但外存成功时保留外存对象，不触发回滚删除。</text>
+</svg>

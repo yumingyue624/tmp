@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1512.0 542.0" width="1512" height="542" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1512.0" height="542.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">KvClientBackend 写描述符装配、原子提交与多 Entry 归约流水线</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">统一支撑 BatchPutAsync（连续逻辑偏移）与 BatchPutRangesAsync（显式 target_offsets）</text>
+<rect x="0.0" y="96.0" width="1440.0" height="374.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#3b82f6" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="16.0" y="108.0" width="265.0" height="34.0" rx="8.5" ry="8.5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1.00"/>
+<text x="148.5" y="126.8" fill="#1e3a8a" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">写路径描述符装配与完成归约</text>
+<text x="293.0" y="125.0" fill="#475569" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">同时兼容已注册的 Device 与 Host 内存区域</text>
+<ellipse cx="44.0" cy="162.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="44.0" y="163.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<rect x="28.0" y="180.0" width="210.0" height="98.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00"/>
+<text x="133.0" y="203.9" fill="#1e293b" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">输入批量写请求</text>
+<text x="133.0" y="228.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">keys[i] + sources[i]</text>
+<text x="133.0" y="243.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">可选 target_offsets[i]</text>
+<text x="133.0" y="257.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">保留原始 key + tenant</text>
+<ellipse cx="300.0" cy="162.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="300.0" y="163.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<rect x="284.0" y="180.0" width="256.0" height="98.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="412.0" y="203.9" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">AppendStoreEntries</text>
+<text x="412.0" y="228.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1. 校验 offset/size &lt;= uint32</text>
+<text x="412.0" y="243.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2. shared_lock 拷贝注册快照</text>
+<text x="412.0" y="257.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3. 保持非连续 slice 逻辑顺序</text>
+<ellipse cx="602.0" cy="162.0" rx="13.0" ry="13.0" fill="#d97706" stroke="#d97706" stroke-width="1.0" opacity="1.00"/>
+<text x="602.0" y="163.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<rect x="586.0" y="180.0" width="260.0" height="115.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="716.0" y="203.9" fill="#92400e" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">BuildStoreEntries</text>
+<text x="716.0" y="221.4" fill="#92400e" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">单 Key 原子校验</text>
+<text x="716.0" y="245.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">任一 slice 非法 -&gt; resize 回退</text>
+<text x="716.0" y="260.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">不提交半残描述符</text>
+<text x="716.0" y="274.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">indices[] 映射回原 key</text>
+<ellipse cx="908.0" cy="162.0" rx="13.0" ry="13.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="908.0" y="163.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">4</text>
+<rect x="892.0" y="180.0" width="232.0" height="98.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="1008.0" y="203.9" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">StoreAsync 提交</text>
+<text x="1008.0" y="228.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">entries 全空直接返回</text>
+<text x="1008.0" y="243.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Completed 闭包；否则</text>
+<text x="1008.0" y="257.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">调用 kv_client_-&gt;StoreAsync</text>
+<ellipse cx="1186.0" cy="162.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="1186.0" y="163.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5</text>
+<rect x="1170.0" y="180.0" width="240.0" height="98.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="1290.0" y="203.9" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">WaitForKeyResults</text>
+<text x="1290.0" y="228.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">校验 entryStatus 长度</text>
+<text x="1290.0" y="243.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">多 entry 归约 -&gt; 单 key</text>
+<text x="1290.0" y="257.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Any-Failure-Wins 原则</text>
+<rect x="28.0" y="308.0" width="620.0" height="134.0" rx="12.0" ry="12.0" fill="#0f172a" stroke="#334155" stroke-width="1.5" opacity="1.00"/>
+<text x="42.0" y="329.5" fill="#38bdf8" font-size="12.5" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">kv::KVBuffer 描述符字段映射 (AppendStoreEntries)</text>
+<text x="42.0" y="353.0" fill="#e2e8f0" font-size="12.0" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">entry.key                = kv::CacheKey::FromString(keys[i])</text>
+<text x="42.0" y="368.0" fill="#e2e8f0" font-size="12.0" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">entry.buffer.region      = registered.region  // 已注册的 HOST / DEVICE 区域</text>
+<text x="42.0" y="383.0" fill="#e2e8f0" font-size="12.0" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">entry.buffer.region.addr = slice.ptr;  size = slice.size</text>
+<text x="42.0" y="398.0" fill="#e2e8f0" font-size="12.0" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">entry.buffer.handle      = registered.handle</text>
+<text x="42.0" y="413.0" fill="#e2e8f0" font-size="12.0" font-family="'Cascadia Code', 'Consolas', 'Microsoft YaHei', monospace" text-anchor="start" opacity="1.00">entry.offset             = target_offsets ? (*target_offsets)[j] : acc_offset</text>
+<rect x="686.0" y="308.0" width="724.0" height="134.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="700.0" y="354.0" fill="#334155" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">关键并发与安全不变量：</text>
+<text x="700.0" y="369.0" fill="#334155" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">• 锁粒度：shared_lock(memory_mutex_) 查表拷贝快照后即释放，不阻塞并发注销。</text>
+<text x="700.0" y="384.0" fill="#334155" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">• 结果归约：仅 OK / PARTIAL_FAILED 读 entryStatus；长度不匹配判 RPC_FAIL。</text>
+<text x="700.0" y="399.0" fill="#334155" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">• 范围上限：SDK offset / length 为 uint32_t，超限前置返回 NOT_SUPPORTED。</text>
+<polyline points="238.0,229.0 284.0,229.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<polyline points="540.0,229.0 563.0,229.0 563.0,237.5 586.0,237.5" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<polyline points="846.0,237.5 869.0,237.5 869.0,229.0 892.0,229.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<polyline points="1124.0,229.0 1170.0,229.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_1)"/>
+<rect x="1124.0" y="203.0" width="46.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1147.0" y="216.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Wait</text>
+<polyline points="412.0,278.0 412.0,293.0 424.8,293.0 424.8,308.0" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="2 5" marker-end="url(#arrow_2)"/>
+</svg>
