@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="317" viewBox="0 0 920 317">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="299" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">vLLM-Ascend 带 Indexer 单层 Slice 数量变化条件</text>
+  <text x="28" y="52" class="sub">由 _infer_cache_group_metadata() 决定 tensor 数、_get_cache_transfer_segments() 决定单 tensor 分段数</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">场景配置</text>
+  <text x="441.0" y="87" class="th" text-anchor="middle">单层 Slice 数</text>
+  <text x="502.0" y="87" class="th">分段原因与传输顺序说明</text>
+  <text x="32.0" y="124.8" class="td">block_size = 128，layerwise_max_transfer_bytes = 0</text>
+  <text x="32.0" y="143.3" class="td">（默认）</text>
+  <rect x="413.0" y="118.5" width="56" height="22" rx="11" fill="#dbeafe"/>
+  <text x="441.0" y="133.7" class="badge-text" fill="#1d4ed8" text-anchor="middle">3 个</text>
+  <text x="502.0" y="124.8" class="td">SFA kernel block 固定为 128 token，1 个逻辑 block 对应 1 个</text>
+  <text x="502.0" y="143.3" class="td">物理页，主 KV / K / Scale 各发 1 段</text>
+  <rect x="10.6" y="159" width="898.8" height="44" fill="#fcfdff"/>
+  <line x1="24" y1="159" x2="896" y2="159" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="185.6" class="td">block_size = 256，各组件两物理页在 NPU 虚拟地址连续</text>
+  <rect x="413.0" y="170.0" width="56" height="22" rx="11" fill="#dbeafe"/>
+  <text x="441.0" y="185.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">3 个</text>
+  <text x="502.0" y="185.6" class="td">有效数据首尾相接时合并为 1 段，覆盖完整 256 token</text>
+  <line x1="24" y1="203" x2="896" y2="203" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="227.8" class="td">block_size = 256，主 KV 两物理页间存在 stride 空隙</text>
+  <text x="32.0" y="247.7" class="td-sub">如 A3 / FIA [NoPE][RoPE][padding] 布局</text>
+  <rect x="413.0" y="222.0" width="56" height="22" rx="11" fill="#fef3c7"/>
+  <text x="441.0" y="237.2" class="badge-text" fill="#b45309" text-anchor="middle">4 个</text>
+  <text x="502.0" y="228.3" class="td">按段拆分发送，顺序为：主 KV 段 0 → 主 KV 段 1 → Indexer K</text>
+  <text x="502.0" y="246.8" class="td">→ Indexer Scale</text>
+  <rect x="10.6" y="263" width="898.8" height="44" fill="#fcfdff"/>
+  <line x1="24" y1="263" x2="896" y2="263" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="289.6" class="td">显式设置 layerwise_max_transfer_bytes（如 64 KiB）</text>
+  <rect x="401.5" y="274.0" width="79" height="22" rx="11" fill="#fef3c7"/>
+  <text x="441.0" y="289.2" class="badge-text" fill="#b45309" text-anchor="middle">按上限再拆</text>
+  <text x="502.0" y="289.6" class="td">如 83,968 B 主 KV 拆为 65,536 B + 18,432 B（默认 0 不拆分）</text>
+</svg>

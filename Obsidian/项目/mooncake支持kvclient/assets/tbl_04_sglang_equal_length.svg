@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="272" viewBox="0 0 920 272">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="254" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">SGLang Direct Linker 同 Key 内 Slice 等长核对</text>
+  <text x="28" y="52" class="sub">基于 sglang v0.5.23 + Mooncake Direct Linker + 无 draft 路径源码分析</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">模型</text>
+  <text x="257.0" y="87" class="th" text-anchor="middle">同 Key 是否等长</text>
+  <text x="322.0" y="87" class="th">原因与源码依据</text>
+  <text x="32.0" y="134.1" class="td-bold">GLM-5.2</text>
+  <rect x="229.0" y="118.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="257.0" y="133.7" class="badge-text" fill="#15803d" text-anchor="middle">等长</text>
+  <text x="322.0" y="124.8" class="td">普通 DSA pool，主 KV（41,984 B）与 Indexer（8,448 B）分属独立 key，各含 78 个等长</text>
+  <text x="322.0" y="143.3" class="td">slice</text>
+  <rect x="10.6" y="159" width="898.8" height="44" fill="#fcfdff"/>
+  <line x1="24" y1="159" x2="896" y2="159" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="185.6" class="td-bold">GLM-5.3</text>
+  <rect x="229.0" y="170.0" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="257.0" y="185.2" class="badge-text" fill="#15803d" text-anchor="middle">等长</text>
+  <text x="322.0" y="185.6" class="td">同 GLM-5.2 走普通 DSA pool，Direct Linker 开启时共享 top-k 层亦保留等宽 Indexer 页</text>
+  <line x1="24" y1="203" x2="896" y2="203" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="237.1" class="td-bold">DeepSeek-V4.1-Flash</text>
+  <rect x="229.0" y="221.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="257.0" y="236.7" class="badge-text" fill="#15803d" text-anchor="middle">等长</text>
+  <text x="322.0" y="227.8" class="td">C1 KV、C2 KV、各自 Indexer（及拆分时的 scale、分页 SWA）均独立成 key，每个 key 仅打</text>
+  <text x="322.0" y="246.3" class="td">包同一 pool 的等宽页</text>
+</svg>
