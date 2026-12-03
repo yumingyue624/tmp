@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1352.0 520.0" width="1352" height="520" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#818cf8"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1352.0" height="520.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">中转 Buffer 异步回拷状态机（TransportTaskExecutor::Poll）</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">引入 COPYING_BACK 状态：收到 ASU 响应后异步下发 H2D，后续 Poll 仅非阻塞查 Event，完成后归还中转 Buffer 再收口</text>
+<rect x="0.0" y="96.0" width="1280.0" height="352.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#3b82f6" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="16.0" y="108.0" width="506.0" height="34.0" rx="8.5" ry="8.5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1.00"/>
+<text x="269.0" y="126.8" fill="#1e3a8a" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">SubBatch 完成轮询路径 (TransportTaskExecutor::Poll)</text>
+<ellipse cx="44.0" cy="174.0" rx="13.0" ry="13.0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1.0" opacity="1.00"/>
+<text x="44.0" y="175.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<rect x="28.0" y="192.0" width="196.0" height="84.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00"/>
+<text x="126.0" y="216.8" fill="#334155" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">INFLIGHT</text>
+<text x="126.0" y="241.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">等待 ASU 完成响应</text>
+<text x="126.0" y="256.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">(读 CQE / flag buffer)</text>
+<polygon points="365.0,182.0 452.0,234.0 365.0,286.0 278.0,234.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="365.0" y="227.4" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">需要中转</text>
+<text x="365.0" y="244.3" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Buffer?</text>
+<ellipse cx="526.0" cy="150.0" rx="13.0" ry="13.0" fill="#818cf8" stroke="#818cf8" stroke-width="1.0" opacity="1.00"/>
+<text x="526.0" y="151.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<rect x="510.0" y="168.0" width="240.0" height="84.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="2.0" opacity="1.00"/>
+<text x="630.0" y="192.4" fill="#3730a3" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">下发异步 H2D 拷贝</text>
+<text x="630.0" y="217.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">中转 Buffer -&gt; 目标 Device</text>
+<text x="630.0" y="231.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">记录 aclrtStream + Event</text>
+<ellipse cx="826.0" cy="150.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="826.0" y="151.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<rect x="810.0" y="168.0" width="210.0" height="84.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="915.0" y="192.3" fill="#1e3a8a" font-size="14.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">COPYING_BACK</text>
+<text x="915.0" y="217.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">后续 Poll 仅查 Event</text>
+<text x="915.0" y="232.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">未完成则跳过不阻塞</text>
+<ellipse cx="826.0" cy="310.0" rx="13.0" ry="13.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="826.0" y="311.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">4</text>
+<rect x="810.0" y="328.0" width="210.0" height="84.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="915.0" y="352.4" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">归还中转 Buffer</text>
+<text x="915.0" y="377.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Event 就绪后释放回池</text>
+<text x="915.0" y="391.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">避免泄漏与提前复用</text>
+<ellipse cx="1090.0" cy="310.0" rx="13.0" ry="13.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="1090.0" y="311.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5</text>
+<rect x="1074.0" y="328.0" width="192.0" height="84.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="1170.0" y="352.4" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">CompleteSubBatch()</text>
+<text x="1170.0" y="377.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">复用现有完成收口逻辑</text>
+<text x="1170.0" y="391.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">更新任务状态</text>
+<polyline points="224.0,234.0 278.0,234.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="215.5" y="208.0" width="71.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="251.0" y="221.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">ASU 成功</text>
+<polyline points="452.0,234.0 481.0,234.0 481.0,210.0 510.0,210.0" fill="none" stroke="#818cf8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<rect x="447.5" y="208.0" width="30.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="462.5" y="221.5" fill="#818cf8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">是</text>
+<polyline points="750.0,210.0 810.0,210.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="750.5" y="184.0" width="59.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="780.0" y="197.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">切状态</text>
+<polyline points="915.0,252.0 915.0,328.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<rect x="918.0" y="278.0" width="86.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="961.0" y="291.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Event 完成</text>
+<polyline points="1020.0,370.0 1074.0,370.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<polyline points="365.0,286.0 365.0,426.0 1164.0,426.0 1170.0,412.0" fill="none" stroke="#64748b" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_2)"/>
+<rect x="580.0" y="400.0" width="129.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="644.5" y="413.5" fill="#64748b" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">否（零拷贝直达）</text>
+<polyline points="915.0,168.0 915.0,134.0 1054.0,134.0 1054.0,210.0 1020.0,210.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_1)"/>
+<rect x="951.0" y="108.0" width="163.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1032.5" y="121.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">未就绪：下轮继续 Poll</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1292.0 650.0" width="1292" height="650" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1292.0" height="650.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">为什么累加计算对齐 Offset 必须保证低 Offset 先到？</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">等比例物理尺（每 512B = 等宽一格）| 蓝色 = 原始有效数据（256B / 512B），浅橙虚线 = 512B 对齐补齐</text>
+<text x="40.0" y="103.0" fill="#64748b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">0B</text>
+<polyline points="40.0,114.0 40.0,496.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="2 5"/>
+<text x="340.0" y="103.0" fill="#64748b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">512B</text>
+<polyline points="340.0,114.0 340.0,496.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="2 5"/>
+<text x="640.0" y="103.0" fill="#64748b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1024B</text>
+<polyline points="640.0,114.0 640.0,496.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="2 5"/>
+<text x="940.0" y="103.0" fill="#64748b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1536B</text>
+<polyline points="940.0,114.0 940.0,496.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" opacity="1.00" stroke-dasharray="2 5"/>
+<rect x="16.0" y="122.0" width="1204.0" height="166.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="32.0" y="134.0" width="555.0" height="34.0" rx="8.5" ry="8.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00"/>
+<text x="309.5" y="152.8" fill="#334155" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">情况 A：前置为 2 个 256B Slice（各自补齐 256B 后共占 1024B）</text>
+<rect x="40.0" y="178.0" width="150.0" height="86.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="115.0" y="214.4" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Slice 0</text>
+<text x="115.0" y="231.3" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">原始 256B</text>
+<rect x="190.0" y="178.0" width="150.0" height="86.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="265.0" y="214.4" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">补齐</text>
+<text x="265.0" y="231.3" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">256B</text>
+<rect x="340.0" y="178.0" width="150.0" height="86.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="415.0" y="214.4" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Slice 1</text>
+<text x="415.0" y="231.3" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">原始 256B</text>
+<rect x="490.0" y="178.0" width="150.0" height="86.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="565.0" y="214.4" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">补齐</text>
+<text x="565.0" y="231.3" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">256B</text>
+<rect x="640.0" y="178.0" width="300.0" height="86.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="3.0" opacity="1.00"/>
+<text x="790.0" y="210.4" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">本次请求：原始 512B</text>
+<text x="790.0" y="235.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">入参 (dst_offset=512, len=512)</text>
+<rect x="990.0" y="184.0" width="210.0" height="74.0" rx="12.0" ry="12.0" fill="#fff1f2" stroke="#e11d48" stroke-width="2.0" opacity="1.00"/>
+<text x="1095.0" y="210.4" fill="#9f1239" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">实际写入起点 = 1024</text>
+<text x="1095.0" y="235.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">占用 [1024, 1536)</text>
+<polyline points="940.0,221.0 990.0,221.0" fill="none" stroke="#e11d48" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="16.0" y="318.0" width="1204.0" height="166.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="32.0" y="330.0" width="603.0" height="34.0" rx="8.5" ry="8.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00"/>
+<text x="333.5" y="348.8" fill="#334155" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">情况 B：前置为 1 个 512B Slice（本身已对齐，无需补齐，共占 512B）</text>
+<rect x="40.0" y="374.0" width="300.0" height="86.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="190.0" y="406.4" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Slice 0：原始 512B</text>
+<text x="190.0" y="431.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">已对齐，无需补齐</text>
+<rect x="340.0" y="374.0" width="300.0" height="86.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="3.0" opacity="1.00"/>
+<text x="490.0" y="406.4" fill="#1e3a8a" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">本次请求：原始 512B</text>
+<text x="490.0" y="431.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">入参 (dst_offset=512, len=512)</text>
+<rect x="990.0" y="380.0" width="210.0" height="74.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="1095.0" y="406.4" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">实际写入起点 = 512</text>
+<text x="1095.0" y="431.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">占用 [512, 1024)</text>
+<polyline points="640.0,417.0 990.0,417.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<rect x="705.5" y="391.0" width="219.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="815.0" y="404.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">入参完全相同，物理起点差 512B</text>
+<rect x="16.0" y="512.0" width="1204.0" height="66.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="30.0" y="538.5" fill="#92400e" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">结论：两种情况下「本次请求」的参数完全一致（dst_offset=512, length=512），但因前置分片补齐情况不同，实际 ASU 起点分别是 1024 与 512。</text>
+<text x="30.0" y="554.1" fill="#92400e" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">因此动态累加偏移时必须保证同一 Key 内低 Offset 先到达（vLLM-Ascend 单线程 FIFO 天然满足；SGLang 多线程 LOAD 不满足）。</text>
+</svg>

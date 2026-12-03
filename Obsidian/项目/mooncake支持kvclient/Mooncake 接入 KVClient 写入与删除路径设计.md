@@ -39,17 +39,17 @@ Mooncake Store 通过外存适配层（`ExternalStoreBackend` -> `KvClientBacken
 struct PutSessionEntry {
     // 原有字段：replicas, object_size, write_mode, writable, inflight_transfers
     bool external_only{false};                 // 原生分配失败时置 true，跳过原生、仅写外存
-    std::optional<ErrorCode> native_error{};   // 原生任一 range 失败后粘滞记录，停止后续原生写入
-    std::optional<ErrorCode> external_error{}; // 外存任一 range 失败后粘滞记录，停止后续外存写入
+    std::optional<ErrorCode> native_error{};   // 原生任一 range 失败后记录首个错误码，标记原生失效并停止后续写入
+    std::optional<ErrorCode> external_error{}; // 外存任一 range 失败后记录首个错误码，标记外存失效并停止后续写入
 };
 ```
 
-> **单目标完整性不变量**：一个对象由多次分片 range 拼装而成，任一目标只要某次分片写入失败，该目标上的对象即不完整。首次失败后即粘滞记录错误码并跳过后续向该目标的写入，直至会话结束统一收口。
+> **单目标完整性不变量**：一个对象由多次分片 range 拼装而成，任一目标只要某次分片写入失败，该目标上的对象即不完整。首次失败后即保留首个错误码、标记该目标失效，并跳过后续向该目标的写入，直至会话结束统一收口。
 
 | 阶段 | 双写会话 (`external_only = false`) | 仅写外存会话 (`external_only = true`) |
 | :--- | :--- | :--- |
 | `batch_put_session_start` | `StartBatchPutForSizes` 成功且含内存副本，建立双写会话 | 原生分配失败或无内存副本，且外存已启用、参数合法，跳过原生、建立仅写外存会话 |
-| `batch_put_from_multi_buffer_ranges` | 并发提交外存（无 `external_error`）与原生（无 `native_error`），经 `complete_session_range_put` 独立更新双目标错误状态 | 仅提交外存；成功返回本次写入字节数，失败粘滞记录 `external_error` |
+| `batch_put_from_multi_buffer_ranges` | 并发提交外存（无 `external_error`）与原生（无 `native_error`），经 `complete_session_range_put` 独立更新双目标错误状态 | 仅提交外存；成功返回本次写入字节数，失败记录首个 `external_error` 并标记外存失效 |
 | `batch_put_session_end` | 等待在途传输归零；原生无错走 `BatchPutEnd`；历史原生出错的 key 由 `collect_failed_native_puts` 剥离并转走 `revoke_put_replicas` | 置 `writable = false`、排空在途传输并删除本地会话 |
 | `batch_put_session_revoke` | 等待在途传输归零后调用 `revoke_put_replicas`（清 HotCache + `BatchPutRevoke` + 删会话） | 排空在途传输后直接删除本地会话 |
 
@@ -71,7 +71,7 @@ struct PutSessionEntry {
 | :--- | :--- | :--- | :--- |
 | `Client::Put` / `BatchPut` (`put` / `put_parts` / `put_batch` / `put_from` / `batch_put_from`) | 外存兜底覆写结果，返回 `OK`（涵盖原生 `PutStart`、`Transfer`、`PutEnd`、`PutRevoke` 任一阶段失败） | 记录外存 `WARNING`，返回 `OK`（原生返回 `OBJECT_ALREADY_EXISTS` 亦视作成功） | 双路失败返回原生 `ErrorCode` 并记外存 `WARNING`；前置参数或 checksum 校验失败直接返回校验错误，不写外存 |
 | `RealClient::batch_put_session_start` | 启用外存且 `key` 非空、`size > 0` 时，建立 `external_only = true` 会话并返回 `0`（若因无内存副本失败，同时清 HotCache 并 `BatchPutRevoke` 非内存副本） | N/A（本阶段仅做原生分配，不发起外存 I/O） | 未启用外存返回原生错误（或 `INVALID_REPLICA`）；空 `key` 或 `size == 0` 返回 `INVALID_PARAMS` |
-| `RealClient::batch_put_from_multi_buffer_ranges` | 粘滞记录 `session.native_error`（停止该 key 后续原生写入），本次返回外存写入字节数 `bytes` (`>= 0`) | 粘滞记录 `session.external_error` 并记 `WARNING`（停止该 key 后续外存写入），本次返回原生写入字节数 `bytes` | 双目标均失效（`external_only` 且有 `external_error`，或同时存在 `native_error` 与 `external_error`，含历史粘滞错误）返回错误码，优先 `native_error`，否则 `external_error`；参数或越界校验失败直接返回 `INVALID_PARAMS` |
+| `RealClient::batch_put_from_multi_buffer_ranges` | 记录首个 `session.native_error` 并标记原生失效（停止该 key 后续原生写入），本次返回外存写入字节数 `bytes` (`>= 0`) | 记录首个 `session.external_error`、标记外存失效并记 `WARNING`（停止该 key 后续外存写入），本次返回原生写入字节数 `bytes` | 双目标均失效（`external_only` 且有 `external_error`，或同时存在 `native_error` 与 `external_error`，含此前分片已标记失效的情况）返回错误码，优先 `native_error`，否则 `external_error`；参数或越界校验失败直接返回 `INVALID_PARAMS` |
 | `RealClient::batch_put_session_end` | 双写会话历史原生失败：从 `BatchPutEnd` 剥离并转调 `revoke_put_replicas` 撤销残缺原生副本，撤销成功返回 `OK`。`external_only` 会话：排空并删会话，返回 `OK` | 双写会话历史外存失败：正常走 `BatchPutEnd` 发布原生副本，返回 `BatchPutEnd` 结果（成功即 `OK`） | 双写会话双路失败：剥离并 `revoke_put_replicas`，返回 `native_error`（若 revoke 自身失败则覆写为 revoke 错误码）；`external_only` 外存曾失败返回 `*external_error`；原生 `BatchPutEnd` 失败直接返回该错误码 |
 | `RealClient::batch_put_session_revoke` | `external_only` 会话：排空在途并删本地会话，返回 `OK`（不调 Master，不删外存） | 双写会话：不受外存状态影响，排空在途并执行 `revoke_put_replicas`，返回原生 revoke 结果（`OBJECT_NOT_FOUND` 视作 `OK`） | 原生 `BatchPutRevoke` 失败返回原生错误码（响应数不匹配返回 `RPC_FAIL`） |
 | `Client::Remove` / `BatchRemove` (`remove` / `batch_remove`) | 排空外存删除任务，仍返回原生 `ErrorCode` | 排空外存删除任务并记 `WARNING`，返回 `OK` | 双路失败记外存 `WARNING`，返回原生 `ErrorCode` |

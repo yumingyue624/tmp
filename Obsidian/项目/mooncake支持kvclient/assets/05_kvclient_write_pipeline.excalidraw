@@ -31,7 +31,7 @@
       "versionNonce": 986522079,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -61,7 +61,7 @@
       "versionNonce": 293278166,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "KvClientBackend \u5199\u63cf\u8ff0\u7b26\u88c5\u914d\u3001\u539f\u5b50\u63d0\u4ea4\u4e0e\u591a Entry \u5f52\u7ea6\u6d41\u6c34\u7ebf",
@@ -100,7 +100,7 @@
       "versionNonce": 1075927399,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u7edf\u4e00\u652f\u6491 BatchPutAsync\uff08\u8fde\u7eed\u903b\u8f91\u504f\u79fb\uff09\u4e0e BatchPutRangesAsync\uff08\u663e\u5f0f target_offsets\uff09",
@@ -139,7 +139,7 @@
       "versionNonce": 1119981876,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -176,7 +176,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -206,7 +206,7 @@
       "versionNonce": 1001208256,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u5199\u8def\u5f84\u63cf\u8ff0\u7b26\u88c5\u914d\u4e0e\u5b8c\u6210\u5f52\u7ea6",
@@ -243,7 +243,7 @@
       "versionNonce": 1179003612,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u540c\u65f6\u517c\u5bb9\u5df2\u6ce8\u518c\u7684 Device \u4e0e Host \u5185\u5b58\u533a\u57df",
@@ -287,7 +287,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -315,7 +315,7 @@
       "versionNonce": 1851110587,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "1",
@@ -361,7 +361,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -391,7 +391,7 @@
       "versionNonce": 1197534284,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u8f93\u5165\u6279\u91cf\u5199\u8bf7\u6c42",
@@ -430,7 +430,7 @@
       "versionNonce": 1842587429,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "keys[i] + sources[i]\n\u53ef\u9009 target_offsets[i]\n\u4fdd\u7559\u539f\u59cb key + tenant",
@@ -474,7 +474,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -502,7 +502,7 @@
       "versionNonce": 599057923,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "2",
@@ -556,7 +556,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -586,7 +586,7 @@
       "versionNonce": 1681635691,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "AppendStoreEntries",
@@ -625,7 +625,7 @@
       "versionNonce": 1621554166,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "1. \u6821\u9a8c offset/size <= uint32\n2. shared_lock \u62f7\u8d1d\u6ce8\u518c\u5feb\u7167\n3. \u4fdd\u6301\u975e\u8fde\u7eed slice \u903b\u8f91\u987a\u5e8f",
@@ -669,7 +669,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -697,7 +697,7 @@
       "versionNonce": 400276222,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "3",
@@ -747,7 +747,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -777,7 +777,7 @@
       "versionNonce": 1082802884,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "BuildStoreEntries\n\u5355 Key \u539f\u5b50\u6821\u9a8c",
@@ -816,7 +816,7 @@
       "versionNonce": 1146832725,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u4efb\u4e00 slice \u975e\u6cd5 -> resize \u56de\u9000\n\u4e0d\u63d0\u4ea4\u534a\u6b8b\u63cf\u8ff0\u7b26\nindices[] \u6620\u5c04\u56de\u539f key",
@@ -860,7 +860,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -888,7 +888,7 @@
       "versionNonce": 1455686372,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "4",
@@ -938,7 +938,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -968,7 +968,7 @@
       "versionNonce": 1814051684,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "StoreAsync \u63d0\u4ea4",
@@ -1007,7 +1007,7 @@
       "versionNonce": 2020018387,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "entries \u5168\u7a7a\u76f4\u63a5\u8fd4\u56de\nCompleted \u95ed\u5305\uff1b\u5426\u5219\n\u8c03\u7528 kv_client_->StoreAsync",
@@ -1051,7 +1051,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -1079,7 +1079,7 @@
       "versionNonce": 1233154362,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "5",
@@ -1125,7 +1125,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -1155,7 +1155,7 @@
       "versionNonce": 616437960,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "WaitForKeyResults",
@@ -1194,7 +1194,7 @@
       "versionNonce": 54635614,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u6821\u9a8c entryStatus \u957f\u5ea6\n\u591a entry \u5f52\u7ea6 -> \u5355 key\nAny-Failure-Wins \u539f\u5219",
@@ -1240,7 +1240,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -1270,7 +1270,7 @@
       "versionNonce": 487831859,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "kv::KVBuffer \u63cf\u8ff0\u7b26\u5b57\u6bb5\u6620\u5c04 (AppendStoreEntries)",
@@ -1309,7 +1309,7 @@
       "versionNonce": 316799920,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "entry.key                = kv::CacheKey::FromString(keys[i])\nentry.buffer.region      = registered.region  // \u5df2\u6ce8\u518c\u7684 HOST / DEVICE \u533a\u57df\nentry.buffer.region.addr = slice.ptr;  size = slice.size\nentry.buffer.handle      = registered.handle\nentry.offset             = target_offsets ? (*target_offsets)[j] : acc_offset",
@@ -1350,7 +1350,7 @@
       "versionNonce": 1420425196,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false
     },
@@ -1380,7 +1380,7 @@
       "versionNonce": 863612277,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "\u5173\u952e\u5e76\u53d1\u4e0e\u5b89\u5168\u4e0d\u53d8\u91cf\uff1a\n\u2022 \u9501\u7c92\u5ea6\uff1ashared_lock(memory_mutex_) \u67e5\u8868\u62f7\u8d1d\u5feb\u7167\u540e\u5373\u91ca\u653e\uff0c\u4e0d\u963b\u585e\u5e76\u53d1\u6ce8\u9500\u3002\n\u2022 \u7ed3\u679c\u5f52\u7ea6\uff1a\u4ec5 OK / PARTIAL_FAILED \u8bfb entryStatus\uff1b\u957f\u5ea6\u4e0d\u5339\u914d\u5224 RPC_FAIL\u3002\n\u2022 \u8303\u56f4\u4e0a\u9650\uff1aSDK offset / length \u4e3a uint32_t\uff0c\u8d85\u9650\u524d\u7f6e\u8fd4\u56de NOT_SUPPORTED\u3002",
@@ -1417,7 +1417,7 @@
       "versionNonce": 181628060,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "points": [
@@ -1477,7 +1477,7 @@
       "versionNonce": 758096386,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "points": [
@@ -1545,7 +1545,7 @@
       "versionNonce": 609766333,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "points": [
@@ -1618,7 +1618,7 @@
           "type": "text"
         }
       ],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "points": [
@@ -1678,7 +1678,7 @@
       "versionNonce": 1923325964,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "text": "Wait",
@@ -1715,7 +1715,7 @@
       "versionNonce": 566386086,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1796106229531,
+      "updated": 1796107264407,
       "link": null,
       "locked": false,
       "points": [

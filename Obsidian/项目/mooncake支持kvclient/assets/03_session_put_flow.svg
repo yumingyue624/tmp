@@ -18,7 +18,7 @@
 <rect x="10.0" y="522.0" width="1280.0" height="404.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
 <ellipse cx="34.0" cy="542.0" rx="12.0" ry="12.0" fill="#818cf8" stroke="#818cf8" stroke-width="1.0" opacity="1.00"/>
 <text x="34.0" y="543.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
-<text x="54.0" y="544.9" fill="#3730a3" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段二：逐层分片并发写入与双目标粘滞错误追踪</text>
+<text x="54.0" y="544.9" fill="#3730a3" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">阶段二：逐层分片并发写入与双目标失败追踪</text>
 <rect x="10.0" y="946.0" width="1280.0" height="390.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="0.62" stroke-dasharray="8 6"/>
 <ellipse cx="34.0" cy="966.0" rx="12.0" ry="12.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
 <text x="34.0" y="967.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
@@ -68,7 +68,7 @@
 <polyline points="390.0,744.0 1200.0,744.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_4)"/>
 <text x="795.0" y="731.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">8. [非 external_only 且无 native_error] BatchTransferWriteRanges</text>
 <polyline points="930.0,784.0 390.0,784.0" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_0)"/>
-<text x="660.0" y="771.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">9. Wait 外存结果（失败粘滞记录 external_error）</text>
+<text x="660.0" y="771.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">9. Wait 外存结果（失败记录首个 external_error 并标记失效）</text>
 <polyline points="390.0,808.0 438.0,808.0 438.0,834.0 390.0,834.0" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
 <text x="448.0" y="817.5" fill="#818cf8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">10. complete_session_range_put：按目标记录 native_error / external_error</text>
 <text x="448.0" y="833.1" fill="#818cf8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">    单目标失效停止后续写入；双目标失效返错误（优先 native_error）</text>
@@ -88,5 +88,5 @@
 <polyline points="390.0,1316.0 130.0,1316.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_1)"/>
 <text x="260.0" y="1303.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">15. 返回收敛结果（仅原生失败且 revoke 成功、外存无错时仍返 OK）</text>
 <rect x="10.0" y="1356.0" width="1280.0" height="54.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
-<text x="24.0" y="1384.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">核心不变量：任一分片失败即令该目标对象失效并粘滞跳过后续写入；session_end 绝不向 Master 发布残缺内存副本。</text>
+<text x="24.0" y="1384.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">核心不变量：任一分片失败即保留首个错误码、标记该目标失效并跳过后续写入；session_end 绝不向 Master 发布残缺内存副本。</text>
 </svg>
