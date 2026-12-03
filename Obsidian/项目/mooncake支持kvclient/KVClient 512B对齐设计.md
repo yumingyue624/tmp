@@ -74,9 +74,22 @@
 
 ### 3.1 核心问题：动态累加依赖同 Key 内「低偏移先到」
 
-当 KVClient 动态累加前面已到达 slice 的对齐长度来计算当前请求的 ASU offset 时，若前置低偏移分片未先到达，同一请求参数 `(dst_offset=512, length=512)` 无法区分实际应写到 `1024` 还是 `512`：
+Mooncake 范围读写接口会通过 `all_dst_offsets` 为每个 slice 指定其在目标对象 Key 内的逻辑偏移：
 
-![为什么累加计算对齐 Offset 必须保证低 Offset 先到](assets/align_01_offset_order.svg)
+```cpp
+std::vector<int> batch_put_from_multi_buffer_ranges(
+    const std::vector<std::string> &keys,
+    const std::vector<std::vector<void *>> &all_buffers,
+    const std::vector<std::vector<size_t>> &all_sizes,
+    const std::vector<std::vector<size_t>> &all_dst_offsets) override;
+```
+
+当 KVClient 动态累加前序已到达 slice 的对齐长度来换算当前请求的 ASU offset 时，若前置低偏移分片未先到达，仅凭单次请求入参无法反推前面经过了多少次 512 B 补齐。以 **GLM-5.2 + vLLM-Ascend** 的两种真实配置为例，以下两种场景收到**完全相同的单次入参 `(dst_offset = 201,216, length = 83,968)`**，实际应写入的 ASU 起点却相差 `512 B`：
+
+- **情况 A（`block_size = 128`，Layer 2 主 KV）**：前置 `Layer 0`（full）+ `Layer 1`（full）共 6 个 slice，原始累计长度 `2 × (83,968 + 16,384 + 256) = 201,216 B`；其中 2 片 `256 B` Indexer Scale 各补 `256 B` 空隙，实际 ASU 起点为 **`201,728`**。
+- **情况 B（`block_size = 256` 且主 KV 页间有 stride 拆 2 段，Layer 1 主 KV 段 0）**：前置 `Layer 0`（full）为 `83,968 + 83,968 + 32,768 + 512 = 201,216 B`，4 个 slice 全部天然 512 B 对齐（`0 B` 空隙），实际 ASU 起点为 **`201,216`**。
+
+![为什么动态累加 Offset 必须保证低偏移先到（GLM-5.2 + vLLM-Ascend 实例）](assets/align_01_offset_order.svg)
 
 各推理引擎的请求顺序与 Slice 特征如下：
 
