@@ -120,9 +120,44 @@ if (status.ok()) {
 2. **游标表天然无锁**：累加游标表仅由 `WorkerLoop()` 单线程访问，不需要加锁，避免热路径锁竞争。
 3. **自动清理游标**：对走串行累加策略的 key，校验原始 offset 连续推进并在到达对象末尾时立即删除游标条目，控制内存占用。
 
+**游标数据结构**
+
+```cpp
+enum class IoDirection : uint8_t { Read, Write };
+
+struct CursorKey {
+    uint32_t gnsid;         // 最终 ASU namespace ID
+    BinaryKey key;          // 对象二进制 Key
+    IoDirection direction;  // 读写方向隔离，避免同 Key 读/写游标互相干扰
+};
+
+struct OffsetCursor {
+    uint64_t rawEnd{0};     // 已推进到的原始逻辑结束偏移（用于校验连续性）
+    uint64_t asuEnd{0};     // 对应已推进到的 512 B 对齐后 ASU 结束偏移
+};
+
+// 仅在 WorkerLoop() 单线程内访问，天然无锁
+std::unordered_map<CursorKey, OffsetCursor, CursorKeyHash> offsetCursors_;
+```
+
+**展平批次上的连续段扫描**
+
+Mooncake 原始接口按 Key 分组传入分片（`keys[i]` 对应 `all_buffers[i]`、`all_sizes[i]`、`all_dst_offsets[i]`），但在 KVClient 适配层会被展平为一维 entry 序列，同一 Key 的各 slice 在展平后依然相邻：
+
+```text
+[ Key A · slice 0, Key A · slice 1, Key A · slice 2, Key B · slice 0, Key B · slice 1, ... ]
+  └─────────────── 同 Key 连续段（查表 1 次）──────────────┘  └─────── 下一 Key 连续段 ───────┘
+```
+
+利用这一连续性，`AlignOffsets()` 直接按同 Key 相邻段线性扫描，避免对每个 slice 重复查哈希表：
+
+1. **段首取游标**：进入某个 Key 的连续段时，按 `(gnsid, key, direction)` 仅查询一次 `offsetCursors_`（若首片 `raw_offset == 0`，则初始化游标 `{0, 0}`）。
+2. **段内顺序推进**：遍历段内每个 slice，校验原始偏移连续（`raw_offset == cursor.rawEnd`）后将目标偏移改写为 `cursor.asuEnd`，并原地推进局部游标（`rawEnd += len`、`asuEnd += align_up(len, 512)`）。
+3. **段尾写回或删除**：离开该连续段时，若已推进到对象末尾则直接从 `offsetCursors_` 删除该条目；否则将更新后的 `OffsetCursor` 写回，供后续分批请求继续累加。
+
 ## 4. 边界条件与待验证项
 
 - **异常游标回收**：vLLM-Ascend 逐层写入若中途失败或会话被撤销、未能推进到对象末尾，需在 `WorkerLoop()` 中为游标表增加超时清理或新请求重入（`raw_offset == 0` 时重置游标）机制，防止游标泄漏或污染后续重试。
 - **SGLang 等长假设实测核验**：当前 GLM-5.2、GLM-5.3 与 DeepSeek-V4.1-Flash 在 SGLang Direct Linker 无 draft 路径下的等长结论基于 `v0.5.23` 源码推导，需在真实写请求中抓取 `sizes` 数组做端到端核对。
-- **受限配置范围**：启用 draft 模型或显式配置非零 `layerwise_max_transfer_bytes` 会改变 slice 切分边界，上线前须确保离线计算工具配置与运行时实际拆分一致；vLLM-Ascend 下 DeepSeek-V4.1-Flash 需关闭 `use_layerwise`。
-- **330 演进收口**：330 版本支持非 512 B `offset` 后，可按后端能力开关关闭 `AlignOffsets(*task)` 换算，离线计算工具同步切回无空隙总长口径。
+- **受限配置范围**：启用 draft 模型或显式配置非零 `layerwise_max_transfer_bytes` 会改变 slice 切分边界，须确保离线计算工具配置与运行时实际拆分一致；vLLM-Ascend 下 DeepSeek-V4.1-Flash 需关闭 `use_layerwise`。
+
