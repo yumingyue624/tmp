@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1372.0 706.0" width="1372" height="706" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#818cf8"/></marker>
+<marker id="arrow_4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1372.0" height="706.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">KVClient 偏移换算执行点与无锁游标流水线（WorkerLoop）</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">在唯一单线程 WorkerLoop() 中、DHT 拆批前执行 AlignOffsets(*task)：整批可见、无需加锁</text>
+<rect x="0.0" y="96.0" width="1300.0" height="142.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="18.0" y="122.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">调用线程（SubmitAsync）</text>
+<rect x="28.0" y="144.0" width="240.0" height="72.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00"/>
+<text x="148.0" y="162.4" fill="#1e293b" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">SubmitAsync()</text>
+<text x="148.0" y="187.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">接收 entries / keys</text>
+<text x="148.0" y="201.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">透传原始 key 与 offset</text>
+<rect x="326.0" y="144.0" width="290.0" height="72.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00"/>
+<text x="471.0" y="162.4" fill="#1e293b" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">解析 key 与最终 namespace</text>
+<text x="471.0" y="187.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">构建 ClientTask (ctx-&gt;entries)</text>
+<text x="471.0" y="201.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">尚未按 DHT 拆分</text>
+<rect x="674.0" y="144.0" width="250.0" height="72.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="799.0" y="162.4" fill="#92400e" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">入队 taskQueue_</text>
+<text x="799.0" y="187.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">FIFO 队列传递任务</text>
+<text x="799.0" y="201.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">立即返回 taskId</text>
+<polyline points="268.0,180.0 326.0,180.0" fill="none" stroke="#64748b" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<polyline points="616.0,180.0 674.0,180.0" fill="none" stroke="#64748b" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<rect x="0.0" y="282.0" width="1300.0" height="352.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#3b82f6" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="18.0" y="308.7" fill="#1e3a8a" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">KVClient Worker 线程（每实例唯一单线程 WorkerLoop）</text>
+<ellipse cx="44.0" cy="344.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="44.0" y="345.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<rect x="28.0" y="362.0" width="200.0" height="82.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00"/>
+<text x="128.0" y="385.4" fill="#334155" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">取出任务与同步</text>
+<text x="128.0" y="410.1" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Pop taskQueue_</text>
+<text x="128.0" y="424.5" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">执行 prerequisite 同步</text>
+<ellipse cx="284.0" cy="344.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="284.0" y="345.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<polygon points="395.5,348.0 523.0,403.0 395.5,458.0 268.0,403.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="395.5" y="404.5" fill="#92400e" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Namespace 对齐策略?</text>
+<rect x="564.0" y="326.0" width="384.0" height="118.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="756.0" y="360.9" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">策略 A：串行累加游标（vLLM-Ascend）</text>
+<text x="756.0" y="384.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">按 key 查无锁游标表 (仅单线程访问)</text>
+<text x="756.0" y="398.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">本片 ASU offset = cursor；cursor += align_up(len, 512)</text>
+<text x="756.0" y="412.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">到达对象末尾 (raw_end == obj_size) 时删除游标</text>
+<rect x="564.0" y="482.0" width="384.0" height="118.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="2.0" opacity="1.00"/>
+<text x="756.0" y="516.9" fill="#3730a3" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">策略 B：等长公式直算（SGLang）</text>
+<text x="756.0" y="540.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">读取 namespace 对应的原始 slice 长度 raw_len</text>
+<text x="756.0" y="554.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">ASU offset = (raw_offset / raw_len) * align_up(raw_len, 512)</text>
+<text x="756.0" y="568.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">无状态计算，支持多线程乱序到达</text>
+<ellipse cx="1024.0" cy="344.0" rx="13.0" ry="13.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="1024.0" y="345.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<rect x="1008.0" y="362.0" width="260.0" height="108.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="1138.0" y="390.9" fill="#065f46" font-size="14.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">BuildTransportTasks()</text>
+<text x="1138.0" y="415.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">AlignOffsets 成功后执行</text>
+<text x="1138.0" y="430.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">DHT 路由拆分为各节点子任务</text>
+<text x="1138.0" y="444.3" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">下发 Transport 发送</text>
+<polyline points="799.0,216.0 799.0,258.0 128.0,258.0 128.0,362.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_4)"/>
+<rect x="201.5" y="232.0" width="44.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="223.5" y="245.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">出队</text>
+<polyline points="228.0,403.0 268.0,403.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<polyline points="523.0,403.0 543.5,403.0 543.5,385.0 564.0,385.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="503.7" y="359.0" width="59.0" height="40.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="533.2" y="372.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">不等长</text>
+<text x="533.2" y="388.1" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">有序</text>
+<polyline points="395.5,458.0 395.5,541.0 564.0,541.0" fill="none" stroke="#818cf8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<rect x="389.7" y="517.0" width="88.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="433.7" y="530.5" fill="#818cf8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">等长 / 乱序</text>
+<polyline points="948.0,385.0 978.0,385.0 978.0,396.6 1008.0,396.6" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<polyline points="948.0,541.0 978.0,541.0 978.0,439.8 1008.0,439.8" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+</svg>
