@@ -1,0 +1,23 @@
+diff --git a/mooncake-store/src/storage/kvclient_backend.cpp b/mooncake-store/src/storage/kvclient_backend.cpp
+--- a/mooncake-store/src/storage/kvclient_backend.cpp
++++ b/mooncake-store/src/storage/kvclient_backend.cpp
+@@ -512,7 +512,9 @@ tl::expected<void, ErrorCode> KvClientBackend::AppendStoreEntries(
+         const auto addr = reinterpret_cast<uintptr_t>(slice.ptr);
+         uint64_t consumed = 0;
+         while (consumed < slice.size) {
+-            uint64_t object_offset = 0;
++            // Legacy objects (no layout) place each slice after the previous
++            // one, matching GetBatchAsync's cumulative read offsets.
++            uint64_t object_offset = logical_offset;
+             uint64_t length = slice.size - consumed;
+             if (layout) {
+                 const auto layer = logical_offset / layout->layer_bytes;
+@@ -534,7 +536,7 @@ tl::expected<void, ErrorCode> KvClientBackend::AppendStoreEntries(
+             entry.offset = static_cast<uint32_t>(object_offset);
+             entries.push_back(entry);
+             consumed += length;
+-            if (layout) logical_offset += length;
++            logical_offset += length;
+         }
+     }
+     return {};

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="517" viewBox="0 0 920 517">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="499" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">SGLang Direct Linker 重点模型支持矩阵与 Draft 模式核对</text>
+  <text x="28" y="52" class="sub">对比 release v0.5.23（2026-10-28）与 main 主线（含 PR #49355 · 2026-11-10）</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">模型</text>
+  <text x="182.0" y="87" class="th">Direct Linker 组装路径</text>
+  <text x="504.0" y="87" class="th" text-anchor="middle">v0.5.23</text>
+  <text x="584.0" y="87" class="th" text-anchor="middle">main 主线</text>
+  <text x="630.0" y="87" class="th">Draft 模式与落地方式</text>
+  <text x="32.0" y="138.6" class="td-bold">GLM-5.2</text>
+  <text x="182.0" y="128.8" class="mono" style="fill:#1e293b">_build_dsa_device_pool_group</text>
+  <text x="182.0" y="148.7" class="td-sub">纯 DSA</text>
+  <rect x="476.0" y="123.0" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="504.0" y="138.2" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="556.0" y="123.0" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="584.0" y="138.2" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="630.0" y="110.8" width="67" height="22" rx="11" fill="#dbeafe"/>
+  <text x="663.5" y="126.0" class="badge-text" fill="#1d4ed8" text-anchor="middle">PACKED</text>
+  <text x="630.0" y="152.6" class="td">MTP 拼进 _k / _indexer Key</text>
+  <rect x="10.6" y="168" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="168" x2="896" y2="168" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="216.1" class="td-bold">GLM-5.3</text>
+  <text x="182.0" y="206.3" class="mono" style="fill:#1e293b">_build_dsa_device_pool_group</text>
+  <text x="182.0" y="226.2" class="td-sub">纯 DSA</text>
+  <rect x="476.0" y="200.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="504.0" y="215.7" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="556.0" y="200.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="584.0" y="215.7" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="630.0" y="179.0" width="67" height="22" rx="11" fill="#dbeafe"/>
+  <text x="663.5" y="194.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">PACKED</text>
+  <text x="630.0" y="220.8" class="td">同 GLM-5.2，MTP 拼进 _k / _indexer</text>
+  <text x="630.0" y="239.3" class="td">Key</text>
+  <line x1="24" y1="255" x2="896" y2="255" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="303.1" class="td-bold">DeepSeek-V4.1-Flash</text>
+  <text x="182.0" y="293.3" class="mono" style="fill:#1e293b">_build_deepseek_v4_device_pool_group</text>
+  <text x="182.0" y="313.2" class="td-sub">CED + SWA</text>
+  <rect x="476.0" y="287.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="504.0" y="302.7" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="556.0" y="287.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="584.0" y="302.7" class="badge-text" fill="#15803d" text-anchor="middle">支持</text>
+  <rect x="630.0" y="266.0" width="112" height="22" rx="11" fill="#dbeafe"/>
+  <text x="686.0" y="281.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">PACKED / NONE</text>
+  <text x="630.0" y="307.8" class="td">draft SWA 拼进 SWA（encoder replay</text>
+  <text x="630.0" y="326.3" class="td">时为 NONE）</text>
+  <rect x="10.6" y="342" width="898.8" height="105" fill="#fcfdff"/>
+  <line x1="24" y1="342" x2="896" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="389.3" class="td-bold">GLM-5.3-Flash</text>
+  <text x="32.0" y="409.2" class="td-sub">glm5_next</text>
+  <text x="182.0" y="389.3" class="mono" style="fill:#1e293b">_build_mamba_device_pool_group</text>
+  <text x="182.0" y="409.2" class="td-sub">KDA 线性注意力 + DSA</text>
+  <rect x="476.0" y="383.5" width="56" height="22" rx="11" fill="#fee2e2"/>
+  <text x="504.0" y="398.7" class="badge-text" fill="#b91c1c" text-anchor="middle">不支持</text>
+  <rect x="556.0" y="372.2" width="56" height="22" rx="11" fill="#dbeafe"/>
+  <text x="584.0" y="387.4" class="badge-text" fill="#1d4ed8" text-anchor="middle">支持</text>
+  <text x="584.0" y="412.4" class="td-sub" text-anchor="middle">需含 #49355</text>
+  <rect x="630.0" y="352.8" width="71" height="22" rx="11" fill="#fef3c7"/>
+  <text x="665.5" y="367.9" class="badge-text" fill="#b45309" text-anchor="middle">SIDECAR</text>
+  <text x="630.0" y="394.6" class="td">拒绝 packed MTP；通过</text>
+  <text x="630.0" y="413.1" class="td">_sidecar_draft_entries 生成独立</text>
+  <text x="630.0" y="431.6" class="td">DRAFT Key</text>
+  <line x1="10" y1="447" x2="910" y2="447" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="469" class="footnote">注：v0.5.23 的 _build_mamba_device_pool_group 仅放行纯 MLATokenToKVPool，对 GLM-5.3-Flash（DSATokenToKVPool）直接报错；main 主线合入 PR #</text>
+  <text x="28" y="486" class="footnote">49355 后放行，但仍需关闭 packed MTP、--enable-unified-memory 与 INT8 Mamba checkpoint。</text>
+</svg>

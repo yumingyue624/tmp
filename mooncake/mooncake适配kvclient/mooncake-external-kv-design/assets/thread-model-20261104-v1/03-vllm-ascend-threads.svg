@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1630" viewBox="0 0 1900 1630">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="56.0" font-family="Microsoft YaHei, sans-serif" font-size="30" text-anchor="start" fill="#243746">vLLM-Ascend AscendStoreConnector：读线程取决于配置</text>
+<text x="50" y="100.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#657583">下面是代码中真实存在的分支。不是所有 get 都走后台线程；每个传输线程消费自己的任务队列。</text>
+<rect x="40" y="145" width="420" height="65" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="250.0" y="185.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">计算侧 / worker hook</text>
+<rect x="510" y="145" width="340" height="65" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="680.0" y="185.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">队列 / 完成状态</text>
+<rect x="900" y="145" width="450" height="65" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1125.0" y="185.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">后台传输线程</text>
+<rect x="1400" y="145" width="450" height="65" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1625.0" y="185.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">同步后端调用</text>
+<text x="50" y="259.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">普通 PUT：wait_for_save 这个名字容易误导，它在这里记录事件并提交任务</text>
+<rect x="60" y="290" width="380" height="100" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="250.0" y="323.85" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#315b8a">wait_for_save</text>
+<text x="250.0" y="345.95000000000005" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#315b8a">记录 NPU Event</text>
+<text x="250.0" y="368.05" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#315b8a">add_stored_request / add_request</text>
+<rect x="530" y="290" width="300" height="100" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="680.0" y="333.4" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">发送 request_queue</text>
+<text x="680.0" y="362.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">逐任务处理</text>
+<rect x="920" y="290" width="410" height="100" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1125.0" y="320.05" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">KVCacheStoreSendingThread</text>
+<text x="1125.0" y="347.35" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">等 current_event</text>
+<text x="1125.0" y="374.65000000000003" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">m_store.put(...)</text>
+<rect x="1420" y="290" width="410" height="100" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1625.0" y="321.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">MooncakeBackend.put</text>
+<text x="1625.0" y="347.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">batch_put_from_multi_buffers</text>
+<text x="1625.0" y="373.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">等待完成后才返回</text>
+<polyline points="440,340 530,340" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="519.0924110039014,345.00244962915053 530,340 519.0924110039014,334.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="830,340 920,340" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="909.0924110039014,345.00244962915053 920,340 909.0924110039014,334.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1330,340 1420,340" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1409.0924110039014,345.00244962915053 1420,340 1409.0924110039014,334.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<text x="75" y="443.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#243746">写返回 → dec_stored_request；get_finished 查询任务计数，供上层结束发送生命周期。</text>
+<text x="50" y="534.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">普通 GET，load_async = false（默认）：直接阻塞调用侧</text>
+<rect x="60" y="565" width="380" height="90" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="250.0" y="603.4" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">start_load_kv</text>
+<text x="250.0" y="632.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">当前 CPU 调用线程</text>
+<rect x="1420" y="565" width="410" height="90" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1625.0" y="604.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">m_store.get(...)</text>
+<text x="1625.0" y="630.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">batch_get_into_multi_buffers</text>
+<polyline points="440,610 1420,610" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1409.0924110039014,615.0024496291505 1420,610 1409.0924110039014,604.9975503708495" fill="none" stroke="#93651f" stroke-width="2"/>
+<text x="925.0" y="586.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#93651f">无读线程队列；等 get 返回后 hook 才返回</text>
+<text x="50" y="749.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">普通 GET，load_async = true：放入读队列，上层跟踪异步完成</text>
+<rect x="60" y="780" width="380" height="100" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="250.0" y="809.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">start_load_kv</text>
+<text x="250.0" y="837.7" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">add_request(request)</text>
+<text x="250.0" y="866.3000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">提交后返回</text>
+<rect x="530" y="780" width="300" height="100" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="680.0" y="823.4" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">接收 request_queue</text>
+<text x="680.0" y="852.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">finished_requests</text>
+<rect x="920" y="780" width="410" height="100" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1125.0" y="810.05" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">KVCacheStoreRecvingThread</text>
+<text x="1125.0" y="837.3499999999999" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">m_store.get(...)</text>
+<text x="1125.0" y="864.65" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#28705f">返回后登记完成 req_id</text>
+<rect x="1420" y="780" width="410" height="100" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1625.0" y="811.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">MooncakeBackend.get</text>
+<text x="1625.0" y="837.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">batch_get_into_multi_buffers</text>
+<text x="1625.0" y="863.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#93651f">阻塞读线程</text>
+<polyline points="440,830 530,830" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="519.0924110039014,835.0024496291505 530,830 519.0924110039014,824.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="830,830 920,830" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="909.0924110039014,835.0024496291505 920,830 909.0924110039014,824.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1330,830 1420,830" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1409.0924110039014,835.0024496291505 1420,830 1409.0924110039014,824.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<text x="75" y="933.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#243746">get_finished 取回完成 ID；scheduler 仅在 load_async 且非 layerwise 时申报普通异步加载。</text>
+<text x="50" y="1029.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">use_layerwise = true：分层接收线程 + CPU Event 握手；不复用上面的普通异步完成协议</text>
+<rect x="60" y="1065" width="380" height="115" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="250.0" y="1102.55" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">retrieve_layer 生成器</text>
+<text x="250.0" y="1129.85" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">先提交首层</text>
+<text x="250.0" y="1157.1499999999999" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">hook 推进生成器时等前次 Event</text>
+<rect x="530" y="1065" width="300" height="115" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="680.0" y="1101.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">分层 request_queue</text>
+<text x="680.0" y="1130.1999999999998" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">get_event</text>
+<text x="680.0" y="1158.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">threading.Event</text>
+<rect x="920" y="1065" width="410" height="115" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1125.0" y="1101.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">LayerRecvingThread</text>
+<text x="1125.0" y="1130.1999999999998" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">同步 get 返回后</text>
+<text x="1125.0" y="1158.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">get_event.set()</text>
+<rect x="1420" y="1065" width="410" height="115" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1625.0" y="1102.55" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">同样调用同步 get</text>
+<text x="1625.0" y="1129.85" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">分层 key / 本层 HBM 地址</text>
+<text x="1625.0" y="1157.1499999999999" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">不等同 SGLang 范围读会话</text>
+<polyline points="440,1122 530,1122" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="519.0924110039014,1127.0024496291505 530,1122 519.0924110039014,1116.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="830,1122 920,1122" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="909.0924110039014,1127.0024496291505 920,1122 909.0924110039014,1116.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1330,1122 1420,1122" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1409.0924110039014,1127.0024496291505 1420,1122 1409.0924110039014,1116.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="60" y="1280" width="770" height="105" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="445.0" y="1325.6" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">分层写：save_kv_layer → store_layer → 分层发送队列</text>
+<text x="445.0" y="1355.5" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">LayerSendingThread 等事件，再调用同步 put</text>
+<rect x="920" y="1280" width="910" height="105" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1375.0" y="1311.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">代码事实：线程 run() 直接调用 _handle_request</text>
+<text x="1375.0" y="1340.1999999999998" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">虽然创建了 32-worker executor，此传输链没有 submit 调用</text>
+<text x="1375.0" y="1368.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">不能据此画成“32 个 put/get 线程”</text>
+<text x="65" y="1463.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#243746">分层读的 wait(timeout=3) 超时后只记录日志；末层等待和共享 Event 的正确性需要单独审查。</text>
+<text x="65" y="1492.9" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#243746">分层写复用首层 hook 记录的 current_event；不能把它画成每层都新建一个就绪事件。</text>
+</svg>

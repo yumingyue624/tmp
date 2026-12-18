@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1480" viewBox="0 0 1900 1480">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="56.0" font-family="Microsoft YaHei, sans-serif" font-size="30" text-anchor="start" fill="#243746">SGLang Direct linker：两个后台线程，读写各一条队列</text>
+<text x="50" y="100.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#657583">每个 linker 实例各有一个 load_thread 和 offload_thread；本图主路径不展开 MLA 去重广播分支。</text>
+<rect x="40" y="145" width="400" height="65" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="240.0" y="185.55" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">计算 / 缓存管理调用侧</text>
+<rect x="490" y="145" width="320" height="65" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="650.0" y="185.55" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">共享队列与完成状态</text>
+<rect x="860" y="145" width="460" height="65" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1090.0" y="185.55" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#28705f">后台线程</text>
+<rect x="1370" y="145" width="490" height="65" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1615.0" y="185.55" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#93651f">Mooncake 同步调用</text>
+<text x="50" y="259.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">PUT：排队返回 → 后台等设备事件 → 整页多 buffer 写 → 回收完成结果</text>
+<rect x="60" y="300" width="360" height="100" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="240.0" y="329.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">offload(transfers)</text>
+<text x="240.0" y="357.70000000000005" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">记录 ready_events</text>
+<text x="240.0" y="386.3" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">放入队列，返回 True</text>
+<rect x="510" y="300" width="280" height="100" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="650.0" y="343.4" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">offload_queue</text>
+<text x="650.0" y="372.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">任务不等于完成</text>
+<rect x="885" y="300" width="410" height="100" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1090.0" y="329.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">offload_thread_func</text>
+<text x="1090.0" y="357.70000000000005" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">queue.get()</text>
+<text x="1090.0" y="386.3" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">event.synchronize()</text>
+<rect x="1395" y="300" width="440" height="100" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1615.0" y="330.05" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">batch_set_v2</text>
+<text x="1615.0" y="357.35" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">→ batch_put_from_multi_buffers</text>
+<text x="1615.0" y="384.65000000000003" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">同步等待本次结果</text>
+<polyline points="420,350 510,350" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="499.09241100390136,355.00244962915053 510,350 499.09241100390136,344.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="790,350 885,350" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="874.0924110039014,355.00244962915053 885,350 874.0924110039014,344.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1295,350 1395,350" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1384.0924110039014,355.00244962915053 1395,350 1384.0924110039014,344.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="885" y="485" width="410" height="95" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1090.0" y="525.9" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">拿到返回值并检查</text>
+<text x="1090.0" y="554.5" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">offload_results.put(success)</text>
+<polyline points="1615,400 1615,530 1295,530" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1305.9075889960986,524.9975503708495 1295,530 1305.9075889960986,535.0024496291505" fill="none" stroke="#93651f" stroke-width="2"/>
+<rect x="510" y="485" width="280" height="95" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="650.0" y="525.9" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">offload_results</text>
+<text x="650.0" y="554.5" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">成功 / 失败</text>
+<polyline points="885,532 790,532" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="800.9075889960986,526.9975503708495 790,532 800.9075889960986,537.0024496291505" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="60" y="485" width="360" height="95" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="240.0" y="511.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">轮询并取出完成结果</text>
+<text x="240.0" y="540.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">commit 后释放节点锁</text>
+<text x="240.0" y="568.8000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">此时才能结束该次保留</text>
+<polyline points="510,532 420,532" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="430.90758899609864,526.9975503708495 420,532 430.90758899609864,537.0024496291505" fill="none" stroke="#315b8a" stroke-width="2"/>
+<text x="65" y="649.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">写线程卡在同步 put 时，计算侧可继续其他工作；源 HBM 页仍需保持有效。</text>
+<text x="50" y="739.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">GET：先记 pending → batch 启动时入队 → 后台逐层范围读 → 逐层唤醒计算侧</text>
+<rect x="60" y="785" width="360" height="115" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="240.0" y="808.9" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">load(rid, transfers)</text>
+<text x="240.0" y="836.1999999999999" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">仅写 pending_loads</text>
+<text x="240.0" y="863.5" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">start_layer_wise_loading</text>
+<text x="240.0" y="890.8" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">才真正放入 load_queue</text>
+<rect x="510" y="785" width="280" height="115" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="650.0" y="821.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">load_queue</text>
+<text x="650.0" y="850.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">index + pending</text>
+<text x="650.0" y="878.8000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">+ ready_event</text>
+<rect x="885" y="785" width="410" height="115" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1090.0" y="821.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">load_thread_func</text>
+<text x="1090.0" y="850.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">等 ready_event</text>
+<text x="1090.0" y="878.8000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">调用 load_layer_wise</text>
+<rect x="1395" y="785" width="440" height="115" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1615.0" y="822.55" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">batch_get_session_start(keys)</text>
+<text x="1615.0" y="849.8499999999999" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">准备后续范围读会话</text>
+<text x="1615.0" y="877.15" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#93651f">不是把所有层读回 HBM</text>
+<polyline points="420,840 510,840" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="499.09241100390136,845.0024496291505 510,840 499.09241100390136,834.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="790,840 885,840" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="874.0924110039014,845.0024496291505 885,840 874.0924110039014,834.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1295,840 1395,840" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1384.0924110039014,845.0024496291505 1395,840 1384.0924110039014,834.9975503708495" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="1395" y="995" width="440" height="120" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1615.0" y="1024.6" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="middle" fill="#93651f">for layer：for pool</text>
+<text x="1615.0" y="1049.3" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="middle" fill="#93651f">batch_get_into_multi_buffer_ranges</text>
+<text x="1615.0" y="1074.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="middle" fill="#93651f">同一对象 key + 当前层 offset</text>
+<text x="1615.0" y="1098.7" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="middle" fill="#93651f">本层所有 pool 读完并检查返回值</text>
+<polyline points="1615,900 1615,995" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1609.9975503708495,984.0924110039014 1615,995 1620.0024496291505,984.0924110039014" fill="none" stroke="#93651f" stroke-width="2"/>
+<rect x="885" y="995" width="410" height="120" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1090.0" y="1034.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">complete(index, layer)</text>
+<text x="1090.0" y="1062.7" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">给该层 Future 设置结果</text>
+<text x="1090.0" y="1091.3" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#28705f">随后处理下一层</text>
+<polyline points="1395,1055 1295,1055" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1305.9075889960986,1049.9975503708495 1295,1055 1305.9075889960986,1060.0024496291505" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="510" y="995" width="280" height="120" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="650.0" y="1034.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">每层一个 Future</text>
+<text x="650.0" y="1062.7" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">未完成 → 等待</text>
+<text x="650.0" y="1091.3" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">已完成 → 继续</text>
+<polyline points="885,1055 790,1055" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="800.9075889960986,1049.9975503708495 790,1055 800.9075889960986,1060.0024496291505" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="60" y="995" width="360" height="120" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="240.0" y="1034.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">取第 i 层 KV buffer</text>
+<text x="240.0" y="1062.7" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">wait_until(i)</text>
+<text x="240.0" y="1091.3" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#315b8a">成功路径：到齐后提交该层计算</text>
+<polyline points="420,1055 510,1055" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="499.09241100390136,1060.0024496291505 510,1055 499.09241100390136,1049.9975503708495" fill="none" stroke="#315b8a" stroke-width="2"/>
+<rect x="60" y="1235" width="730" height="100" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="425.0" y="1278.1" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">计算第 i 层时，可与后台读取后续层重叠</text>
+<text x="425.0" y="1308.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">但单个读线程内，各次同步范围读按循环串行执行</text>
+<rect x="885" y="1235" width="950" height="100" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1360.0" y="1278.1" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#28705f">所有层循环后 session_end；批次结束 finish 检查读取是否失败</text>
+<text x="1360.0" y="1308.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#28705f">失败会解除 Future 等待；调度侧随后中止受影响请求</text>
+<polyline points="265,1115 265,1235" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="259.99755037084947,1224.0924110039014 265,1235 270.00244962915053,1224.0924110039014" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="1090,1115 1090,1235" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1084.9975503708495,1224.0924110039014 1090,1235 1095.0024496291505,1224.0924110039014" fill="none" stroke="#28705f" stroke-width="2"/>
+<text x="65" y="1423.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#243746">设备 Event 是“此前排入该流的操作已完成”的标记；它本身不携带“所有模型层已完成”的语义。</text>
+</svg>

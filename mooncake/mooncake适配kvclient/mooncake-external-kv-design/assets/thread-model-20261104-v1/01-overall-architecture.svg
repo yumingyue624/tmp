@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1110" viewBox="0 0 1780 1110">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="56.0" font-family="Microsoft YaHei, sans-serif" font-size="30" text-anchor="start" fill="#243746">同步 Mooncake 接口，怎样接到异步推理引擎</text>
+<text x="50" y="100.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#657583">蓝：计算侧 CPU 调用路径；绿：后台传输线程；黄：同步等待；灰：队列、设备与存储。</text>
+<rect x="35" y="140" width="1710" height="685" fill="#f5f7f9" stroke="#657583" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="65" y="177.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#243746">推理 worker 进程内：普通直连部署；未展开 Dummy / Real 跨进程模式</text>
+<rect x="75" y="235" width="365" height="100" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="257.5" y="278.1" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">计算侧 CPU 线程</text>
+<text x="257.5" y="308.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">提交 KV 传输任务</text>
+<rect x="550" y="235" width="275" height="100" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="687.5" y="278.1" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">任务队列</text>
+<text x="687.5" y="308.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">只存任务描述</text>
+<rect x="935" y="235" width="350" height="100" fill="#edf7f2" stroke="#28705f" stroke-width="2"/>
+<text x="1110.0" y="278.1" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#28705f">后台读 / 写线程</text>
+<text x="1110.0" y="308.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#28705f">调用同步 Mooncake API</text>
+<polyline points="440,285 550,285" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="539.0924110039014,290.00244962915053 550,285 539.0924110039014,279.99755037084947" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="825,285 935,285" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="924.0924110039014,290.00244962915053 935,285 924.0924110039014,279.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="75" y="440" width="365" height="115" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="257.5" y="476.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">设备计算流 / HBM</text>
+<text x="257.5" y="505.20000000000005" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">CPU 线程负责提交算子</text>
+<text x="257.5" y="533.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">设备流本身不是 Python 线程</text>
+<rect x="550" y="440" width="275" height="115" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="687.5" y="490.9" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">写：等源数据就绪</text>
+<text x="687.5" y="519.5" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">读：完成后通知</text>
+<polyline points="257,335 257,440" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="251.99755037084947,429.09241100390136 257,440 262.00244962915053,429.09241100390136" fill="none" stroke="#315b8a" stroke-width="2"/>
+<polyline points="440,495 550,495" fill="none" stroke="#657583" stroke-width="2"/>
+<polyline points="539.0924110039014,500.00244962915053 550,495 539.0924110039014,489.99755037084947" fill="none" stroke="#657583" stroke-width="2"/>
+<polyline points="825,495 880,495 880,335 935,335" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="924.0924110039014,340.00244962915053 935,335 924.0924110039014,329.99755037084947" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="935" y="440" width="350" height="115" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1110.0" y="476.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">Python → C++ 绑定</text>
+<text x="1110.0" y="505.20000000000005" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">释放 GIL</text>
+<text x="1110.0" y="533.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">本调用仍同步等待</text>
+<polyline points="1110,335 1110,440" fill="none" stroke="#28705f" stroke-width="2"/>
+<polyline points="1104.9975503708495,429.09241100390136 1110,440 1115.0024496291505,429.09241100390136" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="1400" y="440" width="285" height="115" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="1542.5" y="477.55" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">其他 Python 线程</text>
+<text x="1542.5" y="504.85" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">仍可获得 GIL</text>
+<text x="1542.5" y="532.1500000000001" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="middle" fill="#315b8a">不等于传输已完成</text>
+<polyline points="1285,497 1400,497" fill="none" stroke="#657583" stroke-width="2" stroke-dasharray="9 7"/>
+<polyline points="1389.0924110039014,502.00244962915053 1400,497 1389.0924110039014,491.99755037084947" fill="none" stroke="#657583" stroke-width="2"/>
+<rect x="935" y="650" width="350" height="105" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="1110.0" y="681.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">RealClient / Client</text>
+<text x="1110.0" y="710.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">提交并等待底层操作</text>
+<text x="1110.0" y="738.8000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#93651f">结果返回后继续后台循环</text>
+<polyline points="1110,555 1110,650" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1104.9975503708495,639.0924110039014 1110,650 1115.0024496291505,639.0924110039014" fill="none" stroke="#93651f" stroke-width="2"/>
+<rect x="75" y="650" width="750" height="105" fill="#edf3fa" stroke="#315b8a" stroke-width="2"/>
+<text x="450.0" y="680.65" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">计算侧的等待点仍存在</text>
+<text x="450.0" y="710.55" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">SGLang：某层 KV 未到时等待 Future</text>
+<text x="450.0" y="740.4499999999999" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#315b8a">vLLM-Ascend：普通同步读 / 分层读等待</text>
+<polyline points="935,702 825,702" fill="none" stroke="#28705f" stroke-width="2" stroke-dasharray="9 7"/>
+<polyline points="835.9075889960986,696.9975503708495 825,702 835.9075889960986,707.0024496291505" fill="none" stroke="#28705f" stroke-width="2"/>
+<rect x="70" y="905" width="440" height="110" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="290.0" y="938.15" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">Mooncake 原生存储路径</text>
+<text x="290.0" y="968.05" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">Master 元数据 + TE 等</text>
+<text x="290.0" y="997.9499999999999" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#657583">内部任务细节本图不展开</text>
+<rect x="650" y="905" width="460" height="110" fill="#fff6e7" stroke="#93651f" stroke-width="2"/>
+<text x="880.0" y="938.15" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#93651f">当前接入的外部存储路径</text>
+<text x="880.0" y="968.05" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#93651f">KvClientBackend → SDK Async</text>
+<text x="880.0" y="997.9499999999999" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle" fill="#93651f">WaitExternal → SDK Wait</text>
+<rect x="1280" y="905" width="400" height="110" fill="#f5f7f9" stroke="#657583" stroke-width="2"/>
+<text x="1480.0" y="939.1" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">KVClient SDK / ASU</text>
+<text x="1480.0" y="967.7" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">传输与完成机制由 SDK 实现</text>
+<text x="1480.0" y="996.3000000000001" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle" fill="#657583">不凭接口名推定线程数量</text>
+<polyline points="1020,755 1020,855 290,855 290,905" fill="none" stroke="#657583" stroke-width="2"/>
+<polyline points="284.99755037084947,894.0924110039014 290,905 295.00244962915053,894.0924110039014" fill="none" stroke="#657583" stroke-width="2"/>
+<polyline points="1190,755 1190,855 880,855 880,905" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="874.9975503708495,894.0924110039014 880,905 885.0024496291505,894.0924110039014" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1110,960 1280,960" fill="none" stroke="#93651f" stroke-width="2"/>
+<polyline points="1269.0924110039014,965.0024496291505 1280,960 1269.0924110039014,954.9975503708495" fill="none" stroke="#93651f" stroke-width="2"/>
+<text x="60" y="1074.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#243746">同步：调用线程等结果；异步：计算侧提交后返回。两者描述的是不同层次，可同时成立。</text>
+</svg>

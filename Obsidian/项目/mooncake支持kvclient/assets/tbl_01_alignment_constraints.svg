@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="232" viewBox="0 0 920 232">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="214" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">KVClient 512 B 对齐约束与版本演进</text>
+  <text x="28" y="52" class="sub">当前版本与 330 规划对 length / offset 两维度的支持差异及设计影响</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">约束维度</text>
+  <text x="210.0" y="87" class="th" text-anchor="middle">当前支持情况</text>
+  <text x="360.0" y="87" class="th" text-anchor="middle">330 版本规划</text>
+  <text x="436.0" y="87" class="th">对设计的影响</text>
+  <text x="32.0" y="126.5" class="mono-bold" style="fill:#0f172a">length</text>
+  <rect x="147.5" y="111.0" width="125" height="22" rx="11" fill="#dcfce7"/>
+  <text x="210.0" y="126.2" class="badge-text" fill="#15803d" text-anchor="middle">已支持非 512 B 对齐</text>
+  <rect x="326.5" y="111.0" width="67" height="22" rx="11" fill="#f1f5f9"/>
+  <text x="360.0" y="126.2" class="badge-text" fill="#475569" text-anchor="middle">持续支持</text>
+  <text x="436.0" y="126.5" class="td">无需为长度做 512 B 补齐；后续考虑引入中转 Buffer 填充至 4K</text>
+  <rect x="10.6" y="144" width="898.8" height="78" fill="#fcfdff"/>
+  <line x1="24" y1="144" x2="896" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="187.6" class="mono-bold" style="fill:#0f172a">offset</text>
+  <rect x="158.5" y="172.0" width="103" height="22" rx="11" fill="#fef3c7"/>
+  <text x="210.0" y="187.2" class="badge-text" fill="#b45309" text-anchor="middle">要求 512 B 对齐</text>
+  <rect x="303.0" y="172.0" width="114" height="22" rx="11" fill="#dbeafe"/>
+  <text x="360.0" y="187.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">支持非 512 B 对齐</text>
+  <text x="436.0" y="168.6" class="td">仅需保证每个 slice 的起始偏移 512 B 对齐；前 N-1 片非 512 B 倍数时留出</text>
+  <text x="436.0" y="187.1" class="td">对齐空隙</text>
+  <text x="436.0" y="206.9" class="td-sub">最后一个 slice 无需对齐 512 B（尾部不补空隙）</text>
+</svg>

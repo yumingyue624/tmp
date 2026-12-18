@@ -1,0 +1,5 @@
+Stopping 3295 Master
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 1.986 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK record m5-pp2-legacy 1 workers 1

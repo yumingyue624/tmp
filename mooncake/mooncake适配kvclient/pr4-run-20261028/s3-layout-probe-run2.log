@@ -1,0 +1,24 @@
+Stopping 38030 Master
+Stopping 38062 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 0.974 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK record s3-layout-probe 1
+=== validation events ===
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "exists", "keys": 5, "hits": 0, "results": [0, 0, 0, 0, 0]}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "exists", "keys": 5, "hits": 0, "results": [0, 0, 0, 0, 0]}
+W1028 10:24:41.127677 39340 client_service.cpp:2049] External store operation failed at index=0: INVALID_KEY
+W1028 10:24:41.127753 39340 client_service.cpp:2049] External store operation failed at index=1: INVALID_KEY
+W1028 10:24:41.127756 39340 client_service.cpp:2049] External store operation failed at index=2: INVALID_KEY
+W1028 10:24:41.127759 39340 client_service.cpp:2049] External store operation failed at index=3: INVALID_KEY
+W1028 10:24:41.127763 39340 client_service.cpp:2049] External store operation failed at index=4: INVALID_KEY
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "put", "keys": 5, "results": [0, 0, 0, 0, 0], "lengths": [14680064, 14680064, 14680064, 14680064, 14680064]}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "external_missing", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "expected": "/workspace/fake-store-pr4/s3-layout/asu-0/90f00a4e889cc6fa.bin"}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "external_missing", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "expected": "/workspace/fake-store-pr4/s3-layout/asu-0/c78de9dedac4e1b9.bin"}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "external_missing", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "expected": "/workspace/fake-store-pr4/s3-layout/asu-0/4c5f8889cc4855b7.bin"}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "external_missing", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "expected": "/workspace/fake-store-pr4/s3-layout/asu-0/acb5267dc1fc6759.bin"}
+(EngineCore pid=39044) KVCLIENT_VALIDATION {"event": "external_missing", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "expected": "/workspace/fake-store-pr4/s3-layout/asu-0/87d87f6bd76d9d2c.bin"}
+=== store files ===
+=== record file ===
+ls: cannot access '/workspace/results/s3-layout-record.json': No such file or directory
+LAYOUT_PROBE_DONE

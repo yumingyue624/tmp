@@ -1,0 +1,37 @@
+Stopping 13948 Master
+Stopping 13980 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 1.06 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK replay r3-legacy-ascent 1 workers 1
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "record_loaded", "path": "/workspace/results/r3-legacy-ascent-record.json", "keys": 5}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "exists", "keys": 5, "hits": 5, "results": [1, 1, 1, 1, 1]}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(EngineCore pid=14952) KVCLIENT_VALIDATION {"event": "load", "keys": 5, "results": [14680064, 14680064, 14680064, 14680064, 14680064]}
+{
+  "recorded_keys": 5,
+  "exists_events": [
+    [
+      5,
+      5
+    ]
+  ],
+  "loads": [
+    [
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ]
+  ],
+  "byte_checked_keys": 5,
+  "puts": 0,
+  "problems": []
+}
+REPLAY_OK
+STAGE_B_DONE r3-legacy-ascent

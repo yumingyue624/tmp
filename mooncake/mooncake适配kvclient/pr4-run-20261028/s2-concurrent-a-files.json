@@ -1,0 +1,67 @@
+{
+  "record": "/workspace/results/s2-concurrent-record.json",
+  "store_dir": "/workspace/fake-store-pr4/s2-concurrent",
+  "all_match": true,
+  "keys": {
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@f719a9d5e3679e66167138f034c45a38addb0d88eb19534fa3ca50752e00df0e": {
+      "file": "9003cb359e171718.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@1bf3aad0fcbedac76e5fed1566524951fe3f658f0022c82ba815028dc868026f": {
+      "file": "a978520a46379f9b.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@62cc45b62964ea76e7ac4907bd242eba4c84059ed37f29abd39e52d8d1cbf873": {
+      "file": "9974b0750bdf9dc8.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@b04a9a938680eca511859aae8ab8b773ff636e4006ba77ae74cac60b5b47cd40": {
+      "file": "81aea43572f022c1.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@c5144ad00cb9d2284da713363fedbbe77f96129029ef132f63ed85c55d2d658d": {
+      "file": "6e91abb9c810fac3.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@09f753619d9899541d183153b6e7d64012d5b2d0f29dca69f52d8a79bbff517b": {
+      "file": "1badabd30adf87b5.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    }
+  }
+}

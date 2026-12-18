@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2360" height="1620" viewBox="0 0 2360 1620">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="56.0" font-family="Microsoft YaHei, sans-serif" font-size="30" text-anchor="start" fill="#172b43">PR #4  /  KVClientBackend：新增方法如何复用基线能力</text>
+<text x="50" y="100.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#64748b">4d40d435 → 14f9b507  |  key 编码、字节偏移、SDK 提交与逐 key 完成结果</text>
+<rect x="80" y="148" width="510" height="52" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="94" y="179.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#64748b">原有 · Mooncake 原生，未改动</text>
+<rect x="620" y="148" width="510" height="52" fill="#edf5ff" stroke="#2563a6" stroke-width="2"/>
+<text x="634" y="179.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">基线 · 同事已提供，直接复用</text>
+<rect x="1160" y="148" width="510" height="52" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="1174" y="179.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#a65c00">修改 · 本 PR 改了已有实现</text>
+<rect x="1700" y="148" width="510" height="52" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="1714" y="179.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#13734a">新增 · 本 PR 新增方法 / 结构</text>
+<text x="80" y="248.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#172b43">同一个 KvClientBackend 中的内部步骤；这里的步骤框不是额外新增的类。</text>
+<rect x="80" y="300" width="650" height="220" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="80" y="300" width="650" height="66" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="100" y="340.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#13734a">聚合配置  ·  新增结构与解析</text>
+<text x="105" y="402.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">LayoutConfig / layout_</text>
+<text x="105" y="426.7" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">ParseLayoutConfig(options)</text>
+<text x="105" y="451.4" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">aggregation.dimensions.* / aggregation.shard_bytes</text>
+<text x="105" y="476.1" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">Python 配置递归展开 → Init（修改）保存布局</text>
+<rect x="850" y="300" width="650" height="220" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="850" y="300" width="650" height="66" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="870" y="340.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#a65c00">对象身份  ·  EncodeKey 修改</text>
+<text x="875" y="402.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#a65c00">ParseVllmKey / ValidateKeyLayout（新增）</text>
+<text x="875" y="426.7" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#a65c00">选中维度从身份移出，保留其余字段及原顺序</text>
+<text x="875" y="451.4" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#a65c00">tenant.MakeScopedKey(identity) → canonical XXH64</text>
+<text x="875" y="476.1" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#a65c00">未配置聚合：使用原始 key 身份</text>
+<rect x="1630" y="300" width="650" height="220" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="1630" y="300" width="650" height="66" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="1650" y="340.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#a65c00">查询与删除共用同一 key 编码</text>
+<rect x="1650" y="378" width="610" height="54" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="1666" y="407.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#a65c00">修改  BatchExistsAsync：编码失败按原下标返回</text>
+<rect x="1650" y="444" width="610" height="60" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="1666" y="473.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">新增  RemoveAsync / BatchRemoveAsync</text>
+<text x="1666" y="497.7" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">使用 EncodeKey 后的 SDK key</text>
+<polyline points="730,410 850,410" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="839.0924110039014,415.00244962915053 850,410 839.0924110039014,404.99755037084947" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="1500,410 1630,410" fill="none" stroke="#a65c00" stroke-width="2"/>
+<polyline points="1619.0924110039014,415.00244962915053 1630,410 1619.0924110039014,404.99755037084947" fill="none" stroke="#a65c00" stroke-width="2"/>
+<rect x="80" y="650" width="650" height="245" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="80" y="650" width="650" height="66" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="100" y="690.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#13734a">写入入口  ·  本 PR 新增</text>
+<text x="105" y="756.0" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#13734a">PutAsync → StoreAsync</text>
+<text x="105" y="785.9" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#13734a">BatchPutAsync → BatchStoreAsync</text>
+<text x="105" y="815.8" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#13734a">PutRangesAsync → BatchStoreAsync</text>
+<text x="105" y="845.7" font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="start" fill="#13734a">调用方保留源数据至 Wait 返回</text>
+<rect x="850" y="650" width="650" height="245" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="850" y="650" width="650" height="66" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="870" y="690.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#13734a">SDK 描述符  ·  本 PR 新增</text>
+<text x="875" y="755.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">BuildStoreEntries / AppendStoreEntries</text>
+<text x="875" y="783.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">ResolveBaseOffset / FindRegisteredMemory</text>
+<text x="875" y="812.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">同一 key 的 Slice 顺序与显式 dst_offsets</text>
+<text x="875" y="840.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">校验源注册区域、512 B 对齐与协议分段</text>
+<rect x="1630" y="650" width="650" height="245" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="1630" y="650" width="650" height="66" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="1650" y="690.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#64748b">kv::KvClient  ·  复用 SDK</text>
+<text x="1655" y="755.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#64748b">写：StoreAsync / BatchStoreAsync</text>
+<text x="1655" y="783.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#64748b">删：DeleteAsync</text>
+<text x="1655" y="812.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#64748b">查：QueryAsync；读：BatchLoadAsync</text>
+<text x="1655" y="840.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#64748b">返回 SDK TaskId，完成由 Wait 获取</text>
+<polyline points="1175,520 1175,650" fill="none" stroke="#a65c00" stroke-width="2"/>
+<polyline points="1169.9975503708495,639.0924110039014 1175,650 1180.0024496291505,639.0924110039014" fill="none" stroke="#a65c00" stroke-width="2"/>
+<text x="1200" y="585.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#a65c00">编码 key / 提取 rank</text>
+<polyline points="405,520 405,650" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="399.99755037084947,639.0924110039014 405,650 410.00244962915053,639.0924110039014" fill="none" stroke="#13734a" stroke-width="2"/>
+<text x="430" y="585.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#13734a">可选布局配置</text>
+<polyline points="730,775 850,775" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="839.0924110039014,780.0024496291505 850,775 839.0924110039014,769.9975503708495" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="1500,775 1630,775" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="1619.0924110039014,780.0024496291505 1630,775 1619.0924110039014,769.9975503708495" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="1955,520 1955,650" fill="none" stroke="#13734a" stroke-width="2"/>
+<polyline points="1949.9975503708495,639.0924110039014 1955,650 1960.0024496291505,639.0924110039014" fill="none" stroke="#13734a" stroke-width="2"/>
+<text x="1980" y="584.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">编码后的查询 / 删除</text>
+<rect x="80" y="1050" width="650" height="260" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="80" y="1050" width="650" height="66" fill="#edf5ff" stroke="#2563a6" stroke-width="2"/>
+<text x="100" y="1090.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#2563a6">读路径  ·  基线接口，内部实现部分修改</text>
+<rect x="100" y="1132" width="610" height="62" fill="#edf5ff" stroke="#2563a6" stroke-width="2"/>
+<text x="116" y="1162.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">基线  GetBatchAsync / GetRangesAsync</text>
+<text x="116" y="1188.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">RealClient 已有 get session 继续复用</text>
+<rect x="100" y="1210" width="610" height="78" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="116" y="1240.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#a65c00">修改  SubmitLoads：复用 EncodeKey / base_offset</text>
+<text x="116" y="1266.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#a65c00">SDK offset = base_offset + source_offset</text>
+<rect x="850" y="1050" width="650" height="260" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="850" y="1050" width="650" height="66" fill="#edf5ff" stroke="#2563a6" stroke-width="2"/>
+<text x="870" y="1090.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#2563a6">任务生命周期  ·  复用基线</text>
+<text x="875" y="1153.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">SaveTask(lambda) → TaskHandle</text>
+<text x="875" y="1179.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">Client / RealClient → WaitExternal → Wait</text>
+<text x="875" y="1205.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">WaitForCompletion → SDK Wait</text>
+<rect x="870" y="1220" width="610" height="69" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="886" y="1249.0" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">新增  WaitForKeyResults：还原逐 key 状态</text>
+<text x="886" y="1273.7" font-family="Microsoft YaHei, sans-serif" font-size="19" text-anchor="start" fill="#13734a">同 key 任意 descriptor 失败则该项失败</text>
+<rect x="1630" y="1050" width="650" height="260" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<rect x="1630" y="1050" width="650" height="66" fill="#edf5ff" stroke="#2563a6" stroke-width="2"/>
+<text x="1650" y="1090.0" font-family="Microsoft YaHei, sans-serif" font-size="24" text-anchor="start" fill="#2563a6">内存与连接  ·  复用基线</text>
+<text x="1655" y="1154.0" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="start" fill="#2563a6">RegisterMemory / UnregisterMemory / regions_</text>
+<text x="1655" y="1181.3" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="start" fill="#2563a6">SupportsMemory：当前仅支持 device memory</text>
+<text x="1655" y="1208.6" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="start" fill="#2563a6">复用 SDK 初始化调用 / Shutdown / SDK context</text>
+<text x="1655" y="1235.9" font-family="Microsoft YaHei, sans-serif" font-size="21" text-anchor="start" fill="#2563a6">写入查已有 MR；不新增 payload 暂存池</text>
+<polyline points="1955,895 1955,975 1175,975 1175,1050" fill="none" stroke="#2563a6" stroke-width="2"/>
+<polyline points="1169.9975503708495,1039.0924110039014 1175,1050 1180.0024496291505,1039.0924110039014" fill="none" stroke="#2563a6" stroke-width="2"/>
+<text x="1250" y="953.0" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="start" fill="#2563a6">SDK TaskId → 保存任务 → 后续 Wait</text>
+<polyline points="405,1050 405,975 790,975 790,590 1570,590 1570,835 1630,835" fill="none" stroke="#2563a6" stroke-width="2" stroke-dasharray="9 7"/>
+<polyline points="1619.0924110039014,840.0024496291505 1630,835 1619.0924110039014,829.9975503708495" fill="none" stroke="#2563a6" stroke-width="2"/>
+<text x="885" y="564.0" font-family="Microsoft YaHei, sans-serif" font-size="18" text-anchor="start" fill="#2563a6">读请求</text>
+<polyline points="1955,1050 1955,1020 1540,1020 1540,925 1175,925 1175,895" fill="none" stroke="#2563a6" stroke-width="2" stroke-dasharray="9 7"/>
+<polyline points="1180.0024496291505,905.9075889960986 1175,895 1169.9975503708495,905.9075889960986" fill="none" stroke="#2563a6" stroke-width="2"/>
+<text x="1660" y="1000.0" font-family="Microsoft YaHei, sans-serif" font-size="18" text-anchor="start" fill="#2563a6">注册信息供写入校验</text>
+<rect x="80" y="1380" width="1040" height="160" fill="#eaf8ef" stroke="#13734a" stroke-width="2"/>
+<text x="96" y="1412.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">偏移契约</text>
+<text x="96" y="1440.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">写：base_offset + 累计 Slice 偏移 / 显式 dst_offset</text>
+<text x="96" y="1469.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">读：base_offset + 调用方 source_offset</text>
+<text x="96" y="1497.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#13734a">聚合维度顺序：PP → PCP → DCP → layer → head/TP</text>
+<rect x="1160" y="1380" width="1120" height="160" fill="#fff3dc" stroke="#a65c00" stroke-width="2"/>
+<text x="1176" y="1412.0" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#a65c00">评审边界</text>
+<text x="1176" y="1440.6" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#a65c00">① Init、EncodeKey、BatchExistsAsync、SubmitLoads 均有改动。</text>
+<text x="1176" y="1469.2" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#a65c00">② GetBatchAsync / GetRangesAsync、注册与任务机制来自基线。</text>
+<text x="1176" y="1497.8" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="start" fill="#a65c00">③ 不将“已提交范围写”画成“聚合对象已完整发布”。</text>
+</svg>

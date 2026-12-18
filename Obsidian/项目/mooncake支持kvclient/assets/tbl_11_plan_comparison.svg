@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="545" viewBox="0 0 920 545">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="527" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">KVClient 512 B 对齐适配三方案对比</text>
+  <text x="28" y="52" class="sub">对比方案一（动态游标 + 等长公式）、方案二（分段偏移映射表）与方案三（全量偏移映射表 · 模型配置驱动）</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">对比维度</text>
+  <text x="146.0" y="87" class="th">方案一：动态游标 + 等长公式</text>
+  <text x="396.0" y="87" class="th">方案二：分段偏移映射表</text>
+  <text x="646.0" y="87" class="th">方案三：全量偏移映射表（模型驱动）</text>
+  <text x="32.0" y="148.1" class="td-bold">用户配置体验</text>
+  <rect x="146.0" y="111.0" width="91" height="22" rx="11" fill="#dbeafe"/>
+  <text x="191.5" y="126.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">vLLM 零配置</text>
+  <text x="146.0" y="152.8" class="td">vLLM 无需配布局；SGLang 按 ns 配</text>
+  <text x="146.0" y="171.3" class="td">raw_len</text>
+  <rect x="396.0" y="111.0" width="79" height="22" rx="11" fill="#fef3c7"/>
+  <text x="435.5" y="126.2" class="badge-text" fill="#b45309" text-anchor="middle">可读性偏弱</text>
+  <text x="396.0" y="152.8" class="td">需下发离线生成的 rawEnds / cumPads</text>
+  <text x="396.0" y="171.3" class="td">大整数数组</text>
+  <rect x="646.0" y="111.0" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="674.0" y="126.2" class="badge-text" fill="#15803d" text-anchor="middle">最友好</text>
+  <text x="646.0" y="152.8" class="td">kv_test_aicpu.conf 补充 model.*，用</text>
+  <text x="646.0" y="171.3" class="td">户完全不感知偏移表</text>
+  <rect x="10.6" y="187" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="187" x2="896" y2="187" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="235.1" class="td-bold">查找与校验</text>
+  <rect x="146.0" y="198.0" width="79" height="22" rx="11" fill="#dbeafe"/>
+  <text x="185.5" y="213.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">连续段 O(1)</text>
+  <text x="146.0" y="239.8" class="td">单线程扫连续段校验连续性，SGLang</text>
+  <text x="146.0" y="258.3" class="td">走公式</text>
+  <rect x="396.0" y="198.0" width="67" height="22" rx="11" fill="#dcfce7"/>
+  <text x="429.5" y="213.2" class="badge-text" fill="#15803d" text-anchor="middle">均摊 O(1)</text>
+  <text x="396.0" y="239.8" class="td">栈上 hint 快路径 + O(log K) 二分，仅</text>
+  <text x="396.0" y="258.3" class="td">记录补齐点</text>
+  <rect x="646.0" y="198.0" width="104" height="22" rx="11" fill="#dcfce7"/>
+  <text x="698.0" y="213.2" class="badge-text" fill="#15803d" text-anchor="middle">严格 O(1) + 校验</text>
+  <text x="646.0" y="239.8" class="td">全量表统一校验 length==expected；</text>
+  <text x="646.0" y="258.3" class="td">isIdentity 仅省改写</text>
+  <line x1="24" y1="274" x2="896" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="322.1" class="td-bold">状态与乱序支持</text>
+  <rect x="146.0" y="285.0" width="91" height="22" rx="11" fill="#fee2e2"/>
+  <text x="191.5" y="300.2" class="badge-text" fill="#b91c1c" text-anchor="middle">vLLM 有状态</text>
+  <text x="146.0" y="326.8" class="td">vLLM 强依赖低偏移先到，需异常游标</text>
+  <text x="146.0" y="345.3" class="td">回收</text>
+  <rect x="396.0" y="285.0" width="79" height="22" rx="11" fill="#dcfce7"/>
+  <text x="435.5" y="300.2" class="badge-text" fill="#15803d" text-anchor="middle">完全无状态</text>
+  <text x="396.0" y="326.8" class="td">无锁只读（344 B），支持多线程乱序与</text>
+  <text x="396.0" y="345.3" class="td">随机读</text>
+  <rect x="646.0" y="285.0" width="79" height="22" rx="11" fill="#dcfce7"/>
+  <text x="685.5" y="300.2" class="badge-text" fill="#15803d" text-anchor="middle">完全无状态</text>
+  <text x="646.0" y="326.8" class="td">无锁只读（~4 KiB/ns），支持多线程乱</text>
+  <text x="646.0" y="345.3" class="td">序与随机读</text>
+  <rect x="10.6" y="361" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="361" x2="896" y2="361" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="409.1" class="td-bold">DM 建表一致性</text>
+  <rect x="146.0" y="381.2" width="79" height="22" rx="11" fill="#fef3c7"/>
+  <text x="185.5" y="396.4" class="badge-text" fill="#b45309" text-anchor="middle">需人工对齐</text>
+  <text x="146.0" y="423.1" class="td">离线算大小与在线游标分属两套代码</text>
+  <rect x="396.0" y="372.0" width="67" height="22" rx="11" fill="#dcfce7"/>
+  <text x="429.5" y="387.2" class="badge-text" fill="#15803d" text-anchor="middle">离线同源</text>
+  <text x="396.0" y="413.8" class="td">与离线工具共享导出配置，需同步下发</text>
+  <text x="396.0" y="432.3" class="td">两份配置</text>
+  <rect x="646.0" y="372.0" width="79" height="22" rx="11" fill="#dcfce7"/>
+  <text x="685.5" y="387.2" class="badge-text" fill="#15803d" text-anchor="middle">二进制同源</text>
+  <text x="646.0" y="413.8" class="td">同一 libkv_layout.so 同时驱动</text>
+  <text x="646.0" y="432.3" class="td">cal_ns_sizes.sh 与 Init</text>
+  <line x1="24" y1="448" x2="896" y2="448" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="496.1" class="td-bold">双引擎与扩展性</text>
+  <rect x="146.0" y="459.0" width="67" height="22" rx="11" fill="#fef3c7"/>
+  <text x="179.5" y="474.2" class="badge-text" fill="#b45309" text-anchor="middle">双轨逻辑</text>
+  <text x="146.0" y="500.8" class="td">vLLM 游标与 SGLang 等长两套分支并</text>
+  <text x="146.0" y="519.3" class="td">存</text>
+  <rect x="396.0" y="459.0" width="67" height="22" rx="11" fill="#dcfce7"/>
+  <text x="429.5" y="474.2" class="badge-text" fill="#15803d" text-anchor="middle">一套逻辑</text>
+  <text x="396.0" y="500.8" class="td">通吃双引擎、异构 draft、PP&gt;1 不均衡</text>
+  <text x="396.0" y="519.3" class="td">切层</text>
+  <rect x="646.0" y="459.0" width="67" height="22" rx="11" fill="#dcfce7"/>
+  <text x="679.5" y="474.2" class="badge-text" fill="#15803d" text-anchor="middle">一套逻辑</text>
+  <text x="646.0" y="500.8" class="td">显式规格绑定复用展开规则；同规则新</text>
+  <text x="646.0" y="519.3" class="td">模型只补规格数据</text>
+</svg>

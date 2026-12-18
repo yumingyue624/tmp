@@ -1,0 +1,254 @@
+INFO 10-29 20:51:48 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 10-29 20:51:48 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 10-29 20:51:48 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 10-29 20:51:49 [__init__.py:272] Platform plugin ascend is activated
+INFO 10-29 20:51:50 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 10-29 20:52:04 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 10-29 20:52:04 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 10-29 20:52:04 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 10-29 20:52:04 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+WARNING 10-29 20:52:04 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347] 
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/Qwen3-0.6B
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:347] 
+(APIServer pid=5398) INFO 10-29 20:52:04 [api_utils.py:286] non-default args: {'model_tag': '/models/Qwen3-0.6B', 'host': '127.0.0.1', 'port': 18580, 'model': '/models/Qwen3-0.6B', 'dtype': 'float16', 'max_model_len': 4096, 'enforce_eager': True, 'served_model_name': ['mc-kvclient-test'], 'pipeline_parallel_size': 2, 'gpu_memory_utilization': 0.2, 'enable_prefix_caching': False, 'max_num_seqs': 4, 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='62502705-2041-4da7-b070-f1344cff50d6', kv_buffer_device='npu', kv_buffer_size=1000000000.0, kv_role='kv_both', kv_rank=None, kv_parallel_size=1, kv_ip='127.0.0.1', kv_port=14579, kv_connector_extra_config={'backend': 'mooncake', 'use_layerwise': False, 'lookup_rpc_port': 18590, 'external_store_backend': 'kvclient', 'external_store_options': {'config_path': '/workspace/config/kvclient-m5-pp2-legacy.conf'}, 'validation_mode': 'replay', 'validation_record_path': '/workspace/results/m5-pp2-legacy-record.json'}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=5398) INFO 10-29 20:52:04 [model.py:692] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=5398) WARNING 10-29 20:52:04 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=5398) INFO 10-29 20:52:04 [model.py:2030] Using max model len 4096
+(APIServer pid=5398) WARNING 10-29 20:52:12 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=5398) WARNING 10-29 20:52:12 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=5398) INFO 10-29 20:52:12 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=5398) INFO 10-29 20:52:12 [vllm.py:1780] Cudagraph is disabled under eager mode
+(APIServer pid=5398) INFO 10-29 20:52:12 [utils.py:225] No quantization signature detected from model files for "/models/Qwen3-0.6B". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=5398) WARNING 10-29 20:52:12 [platform.py:730] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+(APIServer pid=5398) INFO 10-29 20:52:12 [platform.py:944] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(APIServer pid=5398) INFO 10-29 20:52:12 [ascend_config.py:334] Dynamic EPLB is False
+(APIServer pid=5398) INFO 10-29 20:52:12 [ascend_config.py:335] The number of redundant experts is 0
+(APIServer pid=5398) INFO 10-29 20:52:12 [ascend_config.py:768] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=5398) INFO 10-29 20:52:12 [platform.py:1211] Compilation disabled, using eager mode by default
+(APIServer pid=5398) INFO 10-29 20:52:12 [utils.py:1461] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=5398) INFO 10-29 20:52:12 [platform.py:1455] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=5398) INFO 10-29 20:52:13 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+INFO 10-29 20:52:22 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 10-29 20:52:22 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 10-29 20:52:22 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 10-29 20:52:23 [__init__.py:272] Platform plugin ascend is activated
+INFO 10-29 20:52:23 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 10-29 20:52:35 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 10-29 20:52:35 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 10-29 20:52:35 [ascend_config.py:334] Dynamic EPLB is False
+INFO 10-29 20:52:35 [ascend_config.py:335] The number of redundant experts is 0
+INFO 10-29 20:52:35 [ascend_config.py:768] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=5466) INFO 10-29 20:52:35 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=5466) INFO 10-29 20:52:35 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=5466) INFO 10-29 20:52:35 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/Qwen3-0.6B', speculative_config=None, tokenizer='/models/Qwen3-0.6B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=2, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=mc-kvclient-test, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=5466) INFO 10-29 20:52:35 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=110.138.0.3 (local), world_size=2, local_world_size=2
+INFO 10-29 20:52:40 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 10-29 20:52:40 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 10-29 20:52:40 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 10-29 20:52:40 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 10-29 20:52:40 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 10-29 20:52:40 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 10-29 20:52:40 [__init__.py:272] Platform plugin ascend is activated
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 10-29 20:52:40 [__init__.py:272] Platform plugin ascend is activated
+INFO 10-29 20:52:41 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 10-29 20:52:41 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 10-29 20:52:53 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 10-29 20:52:53 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 10-29 20:52:53 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 10-29 20:52:53 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 10-29 20:52:54 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 10-29 20:52:54 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 10-29 20:52:54 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 10-29 20:52:54 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+WARNING 10-29 20:52:54 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 10-29 20:52:54 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 10-29 20:52:56 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 10-29 20:52:57 [ascend_config.py:334] Dynamic EPLB is False
+INFO 10-29 20:52:57 [ascend_config.py:335] The number of redundant experts is 0
+INFO 10-29 20:52:57 [ascend_config.py:768] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+WARNING 10-29 20:52:57 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 10-29 20:52:57 [ascend_config.py:334] Dynamic EPLB is False
+INFO 10-29 20:52:57 [ascend_config.py:335] The number of redundant experts is 0
+INFO 10-29 20:52:57 [ascend_config.py:768] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(Worker pid=5503) INFO 10-29 20:52:58 [parallel_state.py:1827] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_8312571bf01f408aaa21db95e7090945 backend=hccl
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944] WorkerProc failed to start.
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944] Traceback (most recent call last):
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 911, in worker_main
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     return func(*args, **kwargs)
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 672, in __init__
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     self.worker.init_device()
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm/vllm/v1/worker/worker_base.py", line 355, in init_device
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     self.worker.init_device()  # type: ignore
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 495, in init_device
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     self.device = self._init_device()
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]                   ^^^^^^^^^^^^^^^^^^^
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 458, in _init_device
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944]     raise ValueError(
+(Worker pid=5502) ERROR 10-29 20:53:06 [multiproc_executor.py:944] ValueError: Free memory on device (11.82/60.96 GiB) on startup is less than desired GPU memory utilization (0.2, 12.19 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(EngineCore pid=5466) INFO 10-29 20:53:06 [multiproc_executor.py:472] [shutdown] Executor: waiting for worker exit count=2
+(EngineCore pid=5466) WARNING 10-29 20:53:11 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=2
+(EngineCore pid=5466) WARNING 10-29 20:53:15 [multiproc_executor.py:494] [shutdown] Executor: workers still running after SIGTERM; sending SIGKILL count=1
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366] EngineCore failed to start.
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366] Traceback (most recent call last):
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1328, in run_engine_core
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     return func(*args, **kwargs)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1085, in __init__
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     super().__init__(
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_profiling_chunk.py", line 198, in _patched_engine_core_init
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     original_init(self, *args, **kwargs)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 134, in __init__
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 116, in __init__
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     super().__init__(vllm_config)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     return func(*args, **kwargs)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 110, in __init__
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     self._init_executor()
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 214, in _init_executor
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 808, in wait_for_ready
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366]     raise e from None
+(EngineCore pid=5466) ERROR 10-29 20:53:15 [core.py:1366] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(EngineCore pid=5466) Process EngineCore:
+(EngineCore pid=5466) Traceback (most recent call last):
+(EngineCore pid=5466)   File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore pid=5466)     self.run()
+(EngineCore pid=5466)   File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore pid=5466)     self._target(*self._args, **self._kwargs)
+(EngineCore pid=5466)   File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_engine_core.py", line 56, in _run_engine_core_patch_func
+(EngineCore pid=5466)     return _OriginalRunEngineCore(*args, dp_rank=dp_rank, local_dp_rank=local_dp_rank, **kwargs)
+(EngineCore pid=5466)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1370, in run_engine_core
+(EngineCore pid=5466)     raise e
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1328, in run_engine_core
+(EngineCore pid=5466)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=5466)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=5466)     return func(*args, **kwargs)
+(EngineCore pid=5466)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1085, in __init__
+(EngineCore pid=5466)     super().__init__(
+(EngineCore pid=5466)   File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_profiling_chunk.py", line 198, in _patched_engine_core_init
+(EngineCore pid=5466)     original_init(self, *args, **kwargs)
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 134, in __init__
+(EngineCore pid=5466)     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=5466)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 116, in __init__
+(EngineCore pid=5466)     super().__init__(vllm_config)
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=5466)     return func(*args, **kwargs)
+(EngineCore pid=5466)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 110, in __init__
+(EngineCore pid=5466)     self._init_executor()
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 214, in _init_executor
+(EngineCore pid=5466)     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=5466)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=5466)   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 808, in wait_for_ready
+(EngineCore pid=5466)     raise e from None
+(EngineCore pid=5466) Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(APIServer pid=5398) Traceback (most recent call last):
+(APIServer pid=5398)   File "/usr/local/python3.12.13/bin/vllm", line 6, in <module>
+(APIServer pid=5398)     sys.exit(main())
+(APIServer pid=5398)              ^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/cli/main.py", line 106, in main
+(APIServer pid=5398)     args.dispatch_function(args)
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/cli/serve.py", line 154, in cmd
+(APIServer pid=5398)     uvloop.run(run_server(args))
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=5398)     return __asyncio.run(
+(APIServer pid=5398)            ^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 195, in run
+(APIServer pid=5398)     return runner.run(main)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=5398)     return self._loop.run_until_complete(task)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=5398)     return await main
+(APIServer pid=5398)            ^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+(APIServer pid=5398)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+(APIServer pid=5398)     async with build_async_engine_client(
+(APIServer pid=5398)                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=5398)     return await anext(self.gen)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 58, in build_async_engine_client
+(APIServer pid=5398)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=5398)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=5398)     return await anext(self.gen)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+(APIServer pid=5398)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=5398)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 235, in from_vllm_config
+(APIServer pid=5398)     return cls(
+(APIServer pid=5398)            ^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 169, in __init__
+(APIServer pid=5398)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=5398)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=5398)     return func(*args, **kwargs)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 163, in make_async_mp_client
+(APIServer pid=5398)     return AsyncMPClient(
+(APIServer pid=5398)            ^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=5398)     return func(*args, **kwargs)
+(APIServer pid=5398)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 1060, in __init__
+(APIServer pid=5398)     super().__init__(
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 656, in __init__
+(APIServer pid=5398)     with launch_core_engines(
+(APIServer pid=5398)          ^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5398)   File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=5398)     next(self.gen)
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1240, in launch_core_engines
+(APIServer pid=5398)     wait_for_engine_startup(
+(APIServer pid=5398)   File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1320, in wait_for_engine_startup
+(APIServer pid=5398)     raise RuntimeError(
+(APIServer pid=5398) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+(APIServer pid=5398) [ERROR] 2026-10-29-20:53:19 (PID:5398, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

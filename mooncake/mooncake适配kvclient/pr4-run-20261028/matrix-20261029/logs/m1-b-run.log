@@ -1,0 +1,59 @@
+Stopping 29845 Master
+Stopping 29877 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 1.219 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK replay m1-tp2-legacy 1 workers 1
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "record_loaded", "rank": 0, "path": "/workspace/results/m1-tp2-legacy-record-dev0.json", "keys": 5}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "record_loaded", "rank": 1, "path": "/workspace/results/m1-tp2-legacy-record-dev1.json", "keys": 5}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "exists", "rank": 0, "keys": 10, "hits": 10, "results": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "load", "rank": 0, "keys": 5, "results": [7340032, 7340032, 7340032, 7340032, 7340032]}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "load", "rank": 1, "keys": 5, "results": [7340032, 7340032, 7340032, 7340032, 7340032]}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "exists", "rank": 0, "keys": 10, "hits": 10, "results": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 0, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(Worker_TP0 pid=32383) KVCLIENT_VALIDATION {"event": "load", "rank": 0, "keys": 5, "results": [7340032, 7340032, 7340032, 7340032, 7340032]}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "byte_check", "rank": 1, "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(Worker_TP1 pid=32384) KVCLIENT_VALIDATION {"event": "load", "rank": 1, "keys": 5, "results": [7340032, 7340032, 7340032, 7340032, 7340032]}
+{
+  "records": 2,
+  "recorded_keys": 10,
+  "exists_events": [
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      10
+    ]
+  ],
+  "loads": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "byte_checked_keys": 10,
+  "puts": 0,
+  "problems": []
+}
+REPLAY_OK
+STAGE_B_DONE m1-tp2-legacy

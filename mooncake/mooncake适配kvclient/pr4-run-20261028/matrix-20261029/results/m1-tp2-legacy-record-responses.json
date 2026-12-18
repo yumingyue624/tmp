@@ -1,0 +1,40 @@
+[
+  {
+    "index": 0,
+    "elapsed": 2.9272330133244395,
+    "prompt_tokens": 708,
+    "completion_tokens": 16,
+    "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+    "response": {
+      "id": "cmpl-81e5d873f6e69d87",
+      "object": "text_completion",
+      "created": 1793275683,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-tp2-11ee37c6",
+      "usage": {
+        "prompt_tokens": 708,
+        "total_tokens": 724,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

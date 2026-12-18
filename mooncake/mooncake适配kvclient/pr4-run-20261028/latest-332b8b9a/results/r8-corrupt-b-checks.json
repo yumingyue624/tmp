@@ -1,0 +1,27 @@
+{
+  "recorded_keys": 9,
+  "exists_events": [
+    [
+      9,
+      9
+    ]
+  ],
+  "loads": [
+    [
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ]
+  ],
+  "byte_checked_keys": 9,
+  "puts": 0,
+  "problems": [
+    "byte mismatches: [{'event': 'byte_check', 'key': 'Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d', 'slices': 56, 'mismatches': [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]}]"
+  ]
+}

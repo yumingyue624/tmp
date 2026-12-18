@@ -1,0 +1,19 @@
+{
+  "pr": "https://github.com/yumingyue624/Mooncake/pull/4",
+  "base": "4d40d435f4f93cc858616f5dad1432742037119b",
+  "head": "320bbc0d1b053dbc36da75798c92658eab5fdc2b",
+  "changed_files": [
+    "mooncake-integration/store/store_py.cpp",
+    "mooncake-store/include/client_service.h",
+    "mooncake-store/include/storage/external_store_backend.h",
+    "mooncake-store/include/storage/kvclient_backend.h",
+    "mooncake-store/src/client_service.cpp",
+    "mooncake-store/src/real_client.cpp",
+    "mooncake-store/src/storage/kvclient_backend.cpp"
+  ],
+  "source": "git object snapshots; dirty working tree excluded",
+  "views": [
+    "01-pr4-class-architecture-v2",
+    "02-pr4-backend-detail-v2"
+  ]
+}

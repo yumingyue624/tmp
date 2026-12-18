@@ -1,0 +1,147 @@
+diff --git a/mooncake-store/src/storage/kvclient_backend.cpp b/mooncake-store/src/storage/kvclient_backend.cpp
+index e8012ee6..c64afbf7 100644
+--- a/mooncake-store/src/storage/kvclient_backend.cpp
++++ b/mooncake-store/src/storage/kvclient_backend.cpp
+@@ -31,40 +31,72 @@ bool ParseRank(std::string_view field, std::string_view prefix,
+                uint64_t& value) {
+     if (!field.starts_with(prefix)) return false;
+     field.remove_prefix(prefix.size());
++    if (!field.empty() && field.front() == ':') field.remove_prefix(1);
+     const auto [end, error] =
+         std::from_chars(field.data(), field.data() + field.size(), value);
+     return error == std::errc{} && end == field.data() + field.size();
+ }
+ 
++// Accepts the documented layout keys and the key strings emitted by the
++// shipped vLLM/vLLM-Ascend connectors, which add optional fields:
++//   model@pcp0@dcp0@head_or_tp_rank:0@pp_rank:0@hash
++//   model@pcp0@dcp0@head_or_tp_rank:0@hash@layer
++//   model@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@hash
++//   model@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv
++//        @cache_family:default@hash
+ tl::expected<VllmKey, ErrorCode> ParseVllmKey(std::string_view key) {
+-    std::array<std::string_view, 6> fields;
+-    for (size_t i = 0; i < fields.size() - 1; ++i) {
+-        const auto end = key.find('@');
+-        if (end == std::string_view::npos)
++    std::array<std::string_view, 16> fields;
++    size_t count = 0;
++    while (true) {
++        if (count == fields.size())
+             return tl::unexpected(ErrorCode::INVALID_KEY);
+-        fields[i] = key.substr(0, end);
++        const auto end = key.find('@');
++        if (end == std::string_view::npos) {
++            fields[count++] = key;
++            break;
++        }
++        fields[count++] = key.substr(0, end);
+         key.remove_prefix(end + 1);
++        if (key.empty()) return tl::unexpected(ErrorCode::INVALID_KEY);
+     }
+-    fields.back() = key;
+-    if (key.find('@') != std::string_view::npos || fields[0].empty())
++    if (count < 2 || fields[0].empty())
+         return tl::unexpected(ErrorCode::INVALID_KEY);
+     VllmKey parsed;
+     parsed.model_name = fields[0];
+-    if (!ParseRank(fields[1], "pcp", parsed.pcp_rank) ||
+-        !ParseRank(fields[2], "dcp", parsed.dcp_rank) ||
+-        !ParseRank(fields[3], "head_or_tp_rank:", parsed.head_or_tp_rank))
++
++    bool has_pp_rank = false;
++    for (size_t i = 1; i < count; ++i)
++        has_pp_rank = has_pp_rank || fields[i].starts_with("pp_rank:");
++
++    size_t content_end = count;
++    if (!has_pp_rank) {
++        // Layerwise keys omit PP rank and end with a bare layer number.
++        uint64_t layer = 0;
++        const auto field = fields[count - 1];
++        const auto [end, error] =
++            std::from_chars(field.data(), field.data() + field.size(), layer);
++        if (error == std::errc{} && end == field.data() + field.size() &&
++            content_end > 2) {
++            parsed.layer = layer;
++            --content_end;
++        }
++    }
++    if (content_end < 2) return tl::unexpected(ErrorCode::INVALID_KEY);
++    parsed.chunk_hash = fields[content_end - 1];
++    uint64_t ignored = 0;
++    for (size_t i = 1; i + 1 < content_end; ++i) {
++        const auto field = fields[i];
++        if (ParseRank(field, "pcp", parsed.pcp_rank) ||
++            ParseRank(field, "dcp", parsed.dcp_rank) ||
++            ParseRank(field, "head_or_tp_rank:", parsed.head_or_tp_rank) ||
++            ParseRank(field, "tp_rank:", parsed.head_or_tp_rank) ||
++            ParseRank(field, "pp_rank:", parsed.pp_rank) ||
++            ParseRank(field, "group:", ignored))
++            continue;
++        if (field.starts_with("cache_role:") ||
++            field.starts_with("cache_family:"))
++            continue;
+         return tl::unexpected(ErrorCode::INVALID_KEY);
+-    if (fields[4].starts_with("pp_rank:")) {
+-        if (!ParseRank(fields[4], "pp_rank:", parsed.pp_rank))
+-            return tl::unexpected(ErrorCode::INVALID_KEY);
+-        parsed.chunk_hash = fields[5];
+-    } else {
+-        // Current LayerPoolKey omits PP rank; only PP=1 is supported.
+-        uint64_t layer;
+-        if (!ParseRank(fields[5], "", layer))
+-            return tl::unexpected(ErrorCode::INVALID_KEY);
+-        parsed.layer = layer;
+-        parsed.chunk_hash = fields[4];
+     }
+     if (parsed.chunk_hash.empty())
+         return tl::unexpected(ErrorCode::INVALID_KEY);
+@@ -318,10 +350,25 @@ KvClientBackend::GetBatchAsync(const std::vector<std::string>& keys,
+                                std::vector<size_t>* actual_sizes) {
+     std::vector<std::vector<size_t>> offsets(keys.size());
+     for (size_t i = 0; i < keys.size(); ++i) {
+-        size_t offset = 0;
++        auto layout = ResolveStoreLayout(keys[i], targets[i]);
++        if (!layout) return tl::unexpected(layout.error());
++        uint64_t logical_offset = 0;
+         for (const auto& slice : targets[i]) {
+-            offsets[i].push_back(offset);
+-            offset += slice.size;
++            if (!*layout) {
++                offsets[i].push_back(logical_offset);
++                logical_offset += slice.size;
++                continue;
++            }
++            const auto& store_layout = **layout;
++            const auto layer = logical_offset / store_layout.layer_bytes;
++            const auto within_layer = logical_offset % store_layout.layer_bytes;
++            if (layer >= layout_->layer_slots ||
++                within_layer + slice.size > store_layout.layer_bytes)
++                return tl::unexpected(ErrorCode::NOT_SUPPORTED);
++            offsets[i].push_back(store_layout.base_offset +
++                                 layer * store_layout.layer_stride +
++                                 within_layer);
++            logical_offset += slice.size;
+         }
+     }
+     // MC supplies capacities; this adapter currently requires exact lengths.
+@@ -512,7 +559,9 @@ tl::expected<void, ErrorCode> KvClientBackend::AppendStoreEntries(
+         const auto addr = reinterpret_cast<uintptr_t>(slice.ptr);
+         uint64_t consumed = 0;
+         while (consumed < slice.size) {
+-            uint64_t object_offset = 0;
++            // Legacy objects (no layout) place each slice after the previous
++            // one, matching GetBatchAsync's cumulative read offsets.
++            uint64_t object_offset = logical_offset;
+             uint64_t length = slice.size - consumed;
+             if (layout) {
+                 const auto layer = logical_offset / layout->layer_bytes;
+@@ -534,7 +583,7 @@ tl::expected<void, ErrorCode> KvClientBackend::AppendStoreEntries(
+             entry.offset = static_cast<uint32_t>(object_offset);
+             entries.push_back(entry);
+             consumed += length;
+-            if (layout) logical_offset += length;
++            logical_offset += length;
+         }
+     }
+     return {};

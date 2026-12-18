@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="270" viewBox="0 0 920 270">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="252" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">双引擎 ASU Offset 换算策略（按 Namespace 区分）</text>
+  <text x="28" y="52" class="sub">同时覆盖「不等长 + 串行有序」与「等长 + 多线程乱序」两类接入路径</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">接入路径与策略</text>
+  <text x="204.0" y="87" class="th">适用特征</text>
+  <text x="426.0" y="87" class="th">ASU Offset 计算方式</text>
+  <text x="32.0" y="127.5" class="td-bold">vLLM-Ascend layerwise</text>
+  <rect x="32.0" y="137.2" width="90" height="22" rx="11" fill="#dbeafe"/>
+  <text x="77.0" y="152.4" class="badge-text" fill="#1d4ed8" text-anchor="middle">串行游标累加</text>
+  <text x="204.0" y="131.8" class="td">同 key 内 slice 不等长，单线程按</text>
+  <text x="204.0" y="150.3" class="td">低 → 高 offset 连续到达</text>
+  <text x="426.0" y="124.8" class="td">维护每 key 无锁游标，依次将前序每个 slice 对齐后的长度累加：</text>
+  <rect x="426.0" y="135.5" width="456.0" height="26.5" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="434.0" y="152.0" class="code-text">next_offset = cur_offset + align_up(len, 512)</text>
+  <rect x="10.6" y="173" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="173" x2="896" y2="173" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="197.8" class="td-bold">SGLang Direct Linker</text>
+  <text x="32.0" y="217.7" class="td-sub">无 draft</text>
+  <rect x="32.0" y="227.0" width="101" height="22" rx="11" fill="#dcfce7"/>
+  <text x="82.5" y="242.2" class="badge-text" fill="#15803d" text-anchor="middle">无状态公式直算</text>
+  <text x="204.0" y="211.8" class="td">多线程并发可能乱序，但同 key 内</text>
+  <text x="204.0" y="230.3" class="td">所有 slice 等长</text>
+  <text x="426.0" y="204.8" class="td">按最终 namespace 配置原始 slice 长度 raw_len，无状态直算：</text>
+  <rect x="426.0" y="215.5" width="456.0" height="26.5" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="434.0" y="232.0" class="code-text">asu_offset = (raw_offset / raw_len) × align_up(raw_len, 512)</text>
+</svg>

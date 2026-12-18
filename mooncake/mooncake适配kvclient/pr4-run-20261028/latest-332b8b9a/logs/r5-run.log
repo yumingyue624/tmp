@@ -1,0 +1,158 @@
+Stopping 18089 Master
+Stopping 18121 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 1268 completion_tokens 16 elapsed 1.011 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK record r5-layout-ascent 1 workers 1
+{
+  "record": "/workspace/results/r5-layout-ascent-record.json",
+  "store_dir": "/workspace/fake-store-pr4/r5-layout-ascent",
+  "all_match": true,
+  "keys": {
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231": {
+      "file": "f383d9e32b0f1ec9.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d": {
+      "file": "9d44fa9b30077000.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a": {
+      "file": "08f08963dc6275f8.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95": {
+      "file": "1dc8a32e8ef40719.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d": {
+      "file": "07c8da64e2ff9e74.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@de8e568ac641836d95c0da08a2a079261aaea7e61a33223c769792e32fd02392": {
+      "file": "b14490be4ff9765f.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@de8e568ac641836d95c0da08a2a079261aaea7e61a33223c769792e32fd02392",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@d341c1532bdb43cbe92510c43a3634d89cbbe1093c070167120fb0ad0d2bf7fe": {
+      "file": "e8a9204c5bec97b7.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@d341c1532bdb43cbe92510c43a3634d89cbbe1093c070167120fb0ad0d2bf7fe",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@6d0e7cda40b0bfd74d7f45e17832962b6a1d692169389f39b1d6bba6ec29f7c5": {
+      "file": "5907464b4d0517e1.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@6d0e7cda40b0bfd74d7f45e17832962b6a1d692169389f39b1d6bba6ec29f7c5",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@500ac50a4f4ea181275a117cecda22c7eaa0e07bf55a7649b4856bd8b335f54d": {
+      "file": "e05449022691cac2.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative+base(0)",
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@500ac50a4f4ea181275a117cecda22c7eaa0e07bf55a7649b4856bd8b335f54d",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    }
+  }
+}
+STAGE_A_DONE r5-layout-ascent
+Stopping 18988 Master
+Stopping 19020 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 1268 completion_tokens 16 elapsed 1.078 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK replay r5-layout-ascent 1 workers 1
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "record_loaded", "path": "/workspace/results/r5-layout-ascent-record.json", "keys": 9}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "exists", "keys": 9, "hits": 9, "results": [1, 1, 1, 1, 1, 1, 1, 1, 1]}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@de8e568ac641836d95c0da08a2a079261aaea7e61a33223c769792e32fd02392", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@d341c1532bdb43cbe92510c43a3634d89cbbe1093c070167120fb0ad0d2bf7fe", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@6d0e7cda40b0bfd74d7f45e17832962b6a1d692169389f39b1d6bba6ec29f7c5", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "byte_check", "key": "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@500ac50a4f4ea181275a117cecda22c7eaa0e07bf55a7649b4856bd8b335f54d", "slices": 56, "mismatches": []}
+(EngineCore pid=19937) KVCLIENT_VALIDATION {"event": "load", "keys": 9, "results": [14680064, 14680064, 14680064, 14680064, 14680064, 14680064, 14680064, 14680064, 14680064]}
+{
+  "recorded_keys": 9,
+  "exists_events": [
+    [
+      9,
+      9
+    ]
+  ],
+  "loads": [
+    [
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064,
+      14680064
+    ]
+  ],
+  "byte_checked_keys": 9,
+  "puts": 0,
+  "problems": []
+}
+REPLAY_OK
+STAGE_B_DONE r5-layout-ascent

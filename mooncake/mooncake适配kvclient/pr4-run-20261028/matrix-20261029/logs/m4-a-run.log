@@ -1,0 +1,6 @@
+Stopping 1822 Master
+Stopping 1854 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 28.92 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK record m4-tp2-dcp2-legacy 1 workers 1

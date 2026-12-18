@@ -1,0 +1,6 @@
+Stopping 21532 Master
+Stopping 21564 vLLM
+Services stopped
+Master ready: 127.0.0.1:18581
+REQUEST 0 prompt_tokens 708 completion_tokens 16 elapsed 0.999 text " The key value cache can avoid repeating transformer prefill"
+REQUESTS_OK record r7-capacity-small 1 workers 1

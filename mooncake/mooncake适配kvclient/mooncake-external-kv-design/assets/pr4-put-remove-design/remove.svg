@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="34" y="52.0" font-family="Microsoft YaHei, sans-serif" font-size="30" fill="#182737" text-anchor="start">删除请求的双路径执行</text>
+<text x="34" y="85.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="start">外部删除独立提交，force 由原生路径解释。</text>
+<rect x="18" y="103" width="186" height="42" fill="#f2f5f8" stroke="#8c9bad" stroke-width="2"/>
+<text x="111.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#182737" text-anchor="middle">调用方</text>
+<rect x="111" y="146" width="1" height="435" fill="#aab7c4" stroke="#aab7c4" stroke-width="2"/>
+<rect x="268" y="103" width="186" height="42" fill="#f2f5f8" stroke="#8c9bad" stroke-width="2"/>
+<text x="361.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#182737" text-anchor="middle">Store Client</text>
+<rect x="361" y="146" width="1" height="435" fill="#aab7c4" stroke="#aab7c4" stroke-width="2"/>
+<rect x="522" y="103" width="186" height="42" fill="#edf5fc" stroke="#5485af" stroke-width="2"/>
+<text x="615.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#182737" text-anchor="middle">Mooncake 原生路径</text>
+<rect x="615" y="146" width="1" height="435" fill="#aab7c4" stroke="#aab7c4" stroke-width="2"/>
+<rect x="839" y="103" width="224" height="42" fill="#fff3e2" stroke="#c87824" stroke-width="2"/>
+<text x="951.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#182737" text-anchor="middle">KVClientBackend / SDK</text>
+<rect x="951" y="146" width="1" height="435" fill="#aab7c4" stroke="#aab7c4" stroke-width="2"/>
+<text x="236.0" y="172.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">Remove / BatchRemove</text>
+<path d="M111 185L361 185 M352.0843171180467 189.52886285379068L361 185L352.0843171180467 180.47113714620932" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="783.0" y="225.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">提交外部删除 · DeleteAsync</text>
+<path d="M361 238L951 238 M942.0843171180467 242.52886285379068L951 238L942.0843171180467 233.47113714620932" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="783.0" y="278.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">返回外部任务句柄</text>
+<path d="M951 291L361 291 M369.9156828819533 286.47113714620934L361 291L369.9156828819533 295.52886285379066" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="488.0" y="331.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">按 force 处理读租约</text>
+<path d="M361 344L615 344 M606.0843171180467 348.52886285379066L615 344L606.0843171180467 339.47113714620934" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="488.0" y="384.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">返回原生删除结果</text>
+<path d="M615 397L361 397 M369.9156828819533 392.47113714620934L361 397L369.9156828819533 401.52886285379066" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="783.0" y="437.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">等待外部任务 · Wait</text>
+<path d="M361 450L951 450 M942.0843171180467 454.52886285379066L951 450L942.0843171180467 445.47113714620934" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="783.0" y="490.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">返回外部结果，供日志记录</text>
+<path d="M951 503L361 503 M369.9156828819533 498.47113714620934L361 503L369.9156828819533 507.52886285379066" fill="none" stroke="#465a70" stroke-width="2"/>
+<text x="236.0" y="543.0" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#182737" text-anchor="middle">返回原生删除结果</text>
+<path d="M361 556L111 556 M119.91568288195329 551.4711371462093L111 556L119.91568288195329 560.5288628537907" fill="none" stroke="#465a70" stroke-width="2"/>
+<rect x="34" y="609" width="1052" height="52" fill="#edf8f3" stroke="#51967d" stroke-width="2"/>
+<text x="560.0" y="642.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#182737" text-anchor="middle">原生删除因有效租约被拒绝时，外部删除仍可能成功。</text>
+</svg>

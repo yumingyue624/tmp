@@ -1,0 +1,41 @@
+{
+  "payload": {
+    "model": "mc-kvclient-test",
+    "prompt": "Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work. Explain why a key value cache can avoid repeating transformer prefill work.  Give a concise answer: ",
+    "max_tokens": 16,
+    "temperature": 0,
+    "seed": 1
+  },
+  "elapsed": 1.0042453210335225,
+  "response": {
+    "id": "cmpl-b79c2581b0bc06e7",
+    "object": "text_completion",
+    "created": 1793180383,
+    "model": "mc-kvclient-test",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Why can a key value cache avoid repeating transformer prefill work?  Because it",
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.30.0-6020ea58",
+    "usage": {
+      "prompt_tokens": 358,
+      "total_tokens": 374,
+      "completion_tokens": 16,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  }
+}

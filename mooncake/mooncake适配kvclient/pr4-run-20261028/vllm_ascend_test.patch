@@ -1,0 +1,43 @@
+--- /workspace/probes/mooncake_backend_original.py	2026-10-28 18:08:04.394353152 +0800
++++ /vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/mooncake_backend.py	2026-10-29 10:04:53.699839109 +0800
+@@ -191,9 +191,10 @@
+     ):
+         self.parallel_config = parallel_config
+         self.config = MooncakeStoreConfig.load_from_env()
+-        if self.config.protocol != "ascend":
++        if self.config.protocol not in ("ascend", "tcp"):
+             raise NotImplementedError(f"MooncakeBackend does not support protocol {self.config.protocol!r}.")
+         _inject_store_qos(extra_config)
++        self._extra_config = extra_config or {}
+         _validate_store_qos()
+         self.device_id = torch.npu.current_device()
+ 
+@@ -256,6 +257,10 @@
+         setup_kwargs = dict(ssd_kwargs)
+         if self.config.tenant_id != DEFAULT_TENANT_ID:
+             setup_kwargs["tenant_id"] = self.config.tenant_id
++        # Test-only: forward the PR4 external backend options to the store.
++        if self._extra_config.get("external_store_backend"):
++            setup_kwargs["external_store_backend"] = self._extra_config["external_store_backend"]
++            setup_kwargs["external_store_options"] = self._extra_config.get("external_store_options", {})
+         # ASCEND_ENABLE_USE_FABRIC_MEM: Enable unified memory address direct transmission scheme
+         # and only can be used for 800 I/T A3 series.
+         # Required supporting hardware versions are as follows:
+@@ -301,6 +306,17 @@
+                 self.config.ssd_offload_path,
+             )
+         logger.info("Mooncake tenant_id=%s", self.config.tenant_id)
++        mode = self._extra_config.get("validation_mode", "")
++        if mode:
++            # Test-only: record/verify exact KV bytes around the external backend.
++            from kv_validation_store import ValidationStore
++            store = ValidationStore(
++                store,
++                self._extra_config["external_store_options"]["config_path"],
++                self.config.tenant_id,
++                mode,
++                self._extra_config.get("validation_record_path", ""),
++            )
+         return store
+ 
+     @classmethod

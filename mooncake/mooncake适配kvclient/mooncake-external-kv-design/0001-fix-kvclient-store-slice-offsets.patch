@@ -1,0 +1,53 @@
+diff --git a/mooncake-store/src/storage/kvclient_backend.cpp b/mooncake-store/src/storage/kvclient_backend.cpp
+index e8012ee6e22ea8461e09114607f4753dfb02d775..671d2632c7ebe36ce3eff6ed5ff2a0de9b5536e5 100644
+--- a/mooncake-store/src/storage/kvclient_backend.cpp
++++ b/mooncake-store/src/storage/kvclient_backend.cpp
+@@ -505,6 +505,9 @@
+     const std::optional<StoreLayout>& layout,
+     std::vector<kv::KVBuffer>& entries) {
+     if (slices.empty()) return tl::unexpected(ErrorCode::INVALID_PARAMS);
++    constexpr uint64_t kObjectAddressSpace =
++        uint64_t{std::numeric_limits<uint32_t>::max()} + 1;
++    constexpr uint64_t kMaxEntrySize = 0x00fffe00;
+     uint64_t logical_offset = 0;
+     for (const auto& slice : slices) {
+         auto registered = FindRegisteredMemory(slice);
+@@ -512,19 +515,23 @@
+         const auto addr = reinterpret_cast<uintptr_t>(slice.ptr);
+         uint64_t consumed = 0;
+         while (consumed < slice.size) {
+-            uint64_t object_offset = 0;
+-            uint64_t length = slice.size - consumed;
++            // Linear objects concatenate Slice data in input order.
++            uint64_t object_offset = logical_offset;
++            uint64_t length =
++                std::min<uint64_t>(slice.size - consumed, kMaxEntrySize);
+             if (layout) {
+                 const auto layer = logical_offset / layout->layer_bytes;
+                 const auto within_layer = logical_offset % layout->layer_bytes;
+                 object_offset = layout->base_offset +
+                                 layer * layout->layer_stride + within_layer;
+                 // Split descriptors, never pad or copy source payload.
+-                length = std::min({length, layout->layer_bytes - within_layer,
+-                                   uint64_t{0x00fffe00}});
+-                if (object_offset % 512 != 0 || length % 512 != 0)
+-                    return tl::unexpected(ErrorCode::INVALID_PARAMS);
++                length = std::min(length, layout->layer_bytes - within_layer);
+             }
++            if (object_offset >= kObjectAddressSpace ||
++                length > kObjectAddressSpace - object_offset)
++                return tl::unexpected(ErrorCode::NOT_SUPPORTED);
++            if (object_offset % 512 != 0 || length % 512 != 0)
++                return tl::unexpected(ErrorCode::INVALID_PARAMS);
+             kv::KVBuffer entry{};
+             entry.key = key;
+             entry.buffer.region = (*registered)->region;
+@@ -534,7 +541,7 @@
+             entry.offset = static_cast<uint32_t>(object_offset);
+             entries.push_back(entry);
+             consumed += length;
+-            if (layout) logical_offset += length;
++            logical_offset += length;
+         }
+     }
+     return {};

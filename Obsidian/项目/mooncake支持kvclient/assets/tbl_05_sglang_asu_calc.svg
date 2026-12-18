@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="371" viewBox="0 0 920 371">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="353" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">ASU 对象大小计算 · SGLang Direct Linker (v0.5.23)</text>
+  <text x="28" y="52" class="sub">GLM-5.2 · PP=1 · block_size=64 · FP8 FlashMLA · 无 draft · 按 Pool 拆分独立 Namespace</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">Namespace</text>
+  <text x="198.0" y="87" class="th">每个 Slice 有效长度与字节拆解</text>
+  <text x="614.0" y="87" class="th" text-anchor="end">对齐步长</text>
+  <text x="671.0" y="87" class="th" text-anchor="middle">对齐状态</text>
+  <text x="758.0" y="87" class="th" text-anchor="end">Slice 数</text>
+  <text x="882.0" y="87" class="th" text-anchor="end">对象大小</text>
+  <text x="32.0" y="149.3" class="mono-bold" style="fill:#0f172a">tenant-a_k_pp0</text>
+  <text x="32.0" y="169.2" class="td-sub">主 KV Pool</text>
+  <text x="198.0" y="124.5" class="mono" style="fill:#1e293b">(512 + 64×2 + 4×4) × 64 = 41,984 B</text>
+  <text x="198.0" y="144.4" class="td-sub">NoPE：512 维 × 1 B (FP8 E4M3) = 512 B</text>
+  <text x="198.0" y="160.9" class="td-sub">RoPE：64 维 × 2 B (BF16) = 128 B</text>
+  <text x="198.0" y="177.4" class="td-sub">Scale：4 组 × 4 B (每 128 维 1 组, FP32) = 16 B</text>
+  <text x="198.0" y="193.9" class="td-sub">每 token 合计 656 B，每页 64 tokens</text>
+  <text x="614.0" y="159.1" class="mono" text-anchor="end">41,984 B</text>
+  <rect x="643.0" y="143.5" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="671.0" y="158.7" class="badge-text" fill="#15803d" text-anchor="middle">已对齐</text>
+  <text x="758.0" y="159.1" class="mono" text-anchor="end">78</text>
+  <text x="882.0" y="141.1" class="mono-bold" style="fill:#1d4ed8" text-anchor="end">3,274,752 B</text>
+  <text x="882.0" y="160.9" class="td-sub" text-anchor="end">78 × 41,984</text>
+  <text x="882.0" y="177.4" class="td-sub" text-anchor="end">3.12 MiB</text>
+  <rect x="10.6" y="209" width="898.8" height="109" fill="#fcfdff"/>
+  <line x1="24" y1="209" x2="896" y2="209" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="258.3" class="mono-bold" style="fill:#0f172a">tenant-a_indexer_pp0</text>
+  <text x="32.0" y="278.2" class="td-sub">Indexer Pool</text>
+  <text x="198.0" y="233.6" class="mono" style="fill:#1e293b">(128 + 4) × 64 = 8,448 B</text>
+  <text x="198.0" y="253.4" class="td-sub">Indexer K：128 维 × 1 B (FP8 E4M3) = 128 B</text>
+  <text x="198.0" y="269.9" class="td-sub">Scale：1 组 × 4 B (每 128 维 1 组, FP32) = 4 B</text>
+  <text x="198.0" y="286.4" class="td-sub">每 token 合计 132 B，每页 64 tokens</text>
+  <text x="198.0" y="302.9" class="td-sub">页内先 K (8,192 B) 后 Scale (256 B)，整页合并提交</text>
+  <text x="614.0" y="268.1" class="mono-bold" style="fill:#b45309" text-anchor="end">8,704 B</text>
+  <rect x="624.0" y="252.5" width="94" height="22" rx="11" fill="#fef3c7"/>
+  <text x="671.0" y="267.7" class="badge-text" fill="#b45309" text-anchor="middle">补 256 B 空隙</text>
+  <text x="758.0" y="268.1" class="mono" text-anchor="end">78</text>
+  <text x="882.0" y="250.1" class="mono-bold" style="fill:#1d4ed8" text-anchor="end">678,656 B</text>
+  <text x="882.0" y="269.9" class="td-sub" text-anchor="end">77 × 8,704 + 8,448</text>
+  <text x="882.0" y="286.4" class="td-sub" text-anchor="end">0.65 MiB</text>
+  <line x1="10" y1="318" x2="910" y2="318" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="340" class="footnote">注：主 KV 每片 41,984 B 刚好为 512 B 倍数；Indexer 前 77 片每片后留 256 B 空隙对齐至 8,704 B 步长，最后一个 slice 无需对齐 512 B，仅计原始 8,448 B。</text>
+</svg>

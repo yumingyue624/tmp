@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1404.0 658.0" width="1404" height="658" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1404.0" height="658.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">方案三总体架构：三层通用布局计算库与全量 O(1) 偏移映射</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">kv_test_aicpu.conf（新增 model.*）+ 独立 libkv_layout.so：三层解耦跨模型通用，同源驱动 cal_ns_sizes.sh 与 KVClient 热路径</text>
+<rect x="20.0" y="166.0" width="236.0" height="236.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00"/>
+<text x="138.0" y="233.4" fill="#334155" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">统一配置入口（用户填写）</text>
+<text x="138.0" y="256.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">kv_test_aicpu.conf（公共 + 引擎专属）</text>
+<text x="138.0" y="270.4" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• inference.engine</text>
+<text x="138.0" y="283.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• model.{name,base_kvns,block_size}</text>
+<text x="138.0" y="297.4" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• model.{kv_dtype,pp_size,tp_size}</text>
+<text x="138.0" y="310.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• model.vllm.*（layerwise / bulk）</text>
+<text x="138.0" y="324.4" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• model.sglang.*（direct_linker）</text>
+<text x="138.0" y="337.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">误配非当前引擎前缀直接报错</text>
+<rect x="334.0" y="96.0" width="378.0" height="406.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#3b82f6" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="350.0" y="108.0" width="236.0" height="34.0" rx="8.5" ry="8.5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1.00"/>
+<text x="468.0" y="126.8" fill="#1e3a8a" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">共享库 libkv_layout.so</text>
+<rect x="352.0" y="150.0" width="342.0" height="88.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="523.0" y="170.6" fill="#1e3a8a" font-size="12.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">层 1：显式规格与能力校验</text>
+<text x="523.0" y="193.8" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">固定读内置 config/model-configs.json</text>
+<text x="523.0" y="207.0" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">顶层 arch + engines 正交能力开关</text>
+<text x="523.0" y="220.3" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">白名单校验（v1: GLM-5.2/5.3/DS-V4.1-Flash）</text>
+<rect x="352.0" y="262.0" width="342.0" height="88.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="523.0" y="282.6" fill="#1e3a8a" font-size="12.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">层 2：布局展开 → NamespaceSlicePlan</text>
+<text x="523.0" y="305.8" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">按 (engine, arch) 分发复用展开函数</text>
+<text x="523.0" y="319.0" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">显式处理本 rank 形状 / PP 范围 / draft 布局</text>
+<text x="523.0" y="332.3" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">复用 namespace_utils 生成最终 ns 与 slice[]</text>
+<rect x="352.0" y="374.0" width="342.0" height="104.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="2.0" opacity="1.00"/>
+<text x="523.0" y="396.1" fill="#3730a3" font-size="12.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">层 3：偏移映射引擎 → NamespaceOffsetMap</text>
+<text x="523.0" y="419.3" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">uint64 累加防溢出 + 零长/上限/gnsid 冲突校验</text>
+<text x="523.0" y="432.5" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• 前 N-1 片起点对齐 512 B，末片不补齐</text>
+<text x="523.0" y="445.8" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• 同源产出 valueSizeBytes + 全量 offsetMap</text>
+<text x="523.0" y="459.0" fill="#475569" font-size="10.6" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">  （isIdentity 仍保留表供热路径统一校验）</text>
+<polyline points="523.0,238.0 523.0,262.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<polyline points="523.0,350.0 523.0,374.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="780.0" y="96.0" width="552.0" height="174.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#d97706" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="796.0" y="108.0" width="323.0" height="34.0" rx="8.5" ry="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" opacity="1.00"/>
+<text x="957.5" y="126.8" fill="#92400e" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">路径 A：启动前离线脚本（DM 建表）</text>
+<rect x="798.0" y="152.0" width="228.0" height="94.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="912.0" y="174.9" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">cal_ns_sizes.sh</text>
+<text x="912.0" y="198.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">调用 kv_ns_size_tool</text>
+<text x="912.0" y="212.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">仅链接 libkv_layout.so</text>
+<text x="912.0" y="226.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">零硬件依赖，可独立打包</text>
+<rect x="1078.0" y="152.0" width="236.0" height="94.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="1196.0" y="174.9" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">仅输出 ns:value_size</text>
+<text x="1196.0" y="198.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">tenant-a:6904320</text>
+<text x="1196.0" y="212.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">tenant-a_indexer_pp0:678656</text>
+<text x="1196.0" y="226.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">→ 用户在 DM 平台创建配置</text>
+<polyline points="1026.0,199.0 1078.0,199.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<rect x="1021.5" y="173.0" width="61.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1052.0" y="186.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">stdout</text>
+<rect x="780.0" y="304.0" width="552.0" height="198.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#10b981" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="796.0" y="316.0" width="424.0" height="34.0" rx="8.5" ry="8.5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" opacity="1.00"/>
+<text x="1008.0" y="334.8" fill="#065f46" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">路径 B：服务初始化与热路径转换（用户无感知）</text>
+<rect x="798.0" y="362.0" width="228.0" height="114.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="912.0" y="388.4" fill="#065f46" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">KvClientImpl::Init()</text>
+<text x="912.0" y="412.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">调用 ComputeOffsetMaps()</text>
+<text x="912.0" y="425.9" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">构建 offsetMapsByGnsid_</text>
+<text x="912.0" y="439.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">填充 valueSizesByGnsid_</text>
+<text x="912.0" y="453.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">校验与手动配置 size 一致</text>
+<rect x="1078.0" y="362.0" width="236.0" height="114.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="1196.0" y="388.9" fill="#065f46" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">AlignWithOffsetMap() · O(1)</text>
+<text x="1196.0" y="412.4" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">批内缓存 gnsid + 预热对象透传</text>
+<text x="1196.0" y="425.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">offsetMap.find(rawOffset)</text>
+<text x="1196.0" y="439.4" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">统一校验 length == expected</text>
+<text x="1196.0" y="452.9" fill="#475569" font-size="10.8" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">isIdentity 仅省去 offset 改写</text>
+<polyline points="1026.0,419.0 1078.0,419.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<rect x="1016.0" y="393.0" width="72.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1052.0" y="406.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">只读注入</text>
+<polyline points="256.0,284.0 295.0,284.0 295.0,299.0 334.0,299.0" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<rect x="239.5" y="258.0" width="72.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="275.5" y="271.5" fill="#94a3b8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">读取配置</text>
+<polyline points="694.0,426.0 746.0,426.0 746.0,199.0 798.0,199.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<rect x="702.5" y="286.5" width="79.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="742.0" y="300.0" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">只取 size</text>
+<polyline points="694.0,426.0 746.0,426.0 746.0,419.0 798.0,419.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<rect x="684.0" y="428.0" width="72.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="720.0" y="441.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">取全量表</text>
+<rect x="20.0" y="522.0" width="1312.0" height="64.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="34.0" y="547.8" fill="#1e3a8a" font-size="12.3" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">核心优势：显式 arch + engines 正交能力校验（不靠 HF 字段猜测），同架构新模型只补规格数据；uint64 累加建表严防溢出与哈希冲突；</text>
+<text x="34.0" y="563.2" fill="#1e3a8a" font-size="12.3" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">离线 DM 建表值与在线全量 O(1) 映射表由同一 libkv_layout.so 二进制同源产出，热路径统一校验 length == expectedLength 且兼容 SGLang 预热透传。</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="284" viewBox="0 0 920 284">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="266" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">各推理引擎同 Key 请求顺序与 Slice 等长特征对比</text>
+  <text x="28" y="52" class="sub">动态累加对齐 Offset 依赖「低偏移先到」，不同引擎需匹配不同换算策略</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">推理引擎</text>
+  <text x="208.0" y="87" class="th">同一 Key 内是否满足低偏移先到</text>
+  <text x="552.0" y="87" class="th">同 Key 内 Slice 是否等长</text>
+  <text x="32.0" y="138.3" class="td-bold">vLLM-Ascend</text>
+  <text x="32.0" y="158.2" class="td-sub">v0.30.0</text>
+  <rect x="208.0" y="111.0" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="236.0" y="126.2" class="badge-text" fill="#15803d" text-anchor="middle">满足</text>
+  <text x="208.0" y="152.8" class="td">同一 worker 按低 offset → 高 offset 调用，单接收</text>
+  <text x="208.0" y="171.3" class="td">线程 FIFO 取任务并同步调用 Mooncake</text>
+  <rect x="552.0" y="111.0" width="56" height="22" rx="11" fill="#fef3c7"/>
+  <text x="580.0" y="126.2" class="badge-text" fill="#b45309" text-anchor="middle">不等长</text>
+  <text x="552.0" y="152.8" class="td">同一对象合并写入主 KV、Indexer K、Indexer Scale</text>
+  <text x="552.0" y="171.3" class="td">等不同长度 slice</text>
+  <rect x="10.6" y="187" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="187" x2="896" y2="187" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="225.3" class="td-bold">SGLang Direct Linker</text>
+  <text x="32.0" y="245.2" class="td-sub">v0.5.23（无 draft）</text>
+  <rect x="208.0" y="198.0" width="56" height="22" rx="11" fill="#fee2e2"/>
+  <text x="236.0" y="213.2" class="badge-text" fill="#b91c1c" text-anchor="middle">不满足</text>
+  <text x="208.0" y="239.8" class="td">多线程并发执行 LOAD / 传输，同一 key 内请求可能乱</text>
+  <text x="208.0" y="258.3" class="td">序到达</text>
+  <rect x="552.0" y="198.0" width="114" height="22" rx="11" fill="#dcfce7"/>
+  <text x="609.0" y="213.2" class="badge-text" fill="#15803d" text-anchor="middle">等长（无 draft）</text>
+  <text x="552.0" y="239.8" class="td">按 pool 拆分为独立 namespace，同 key 内各层 slice</text>
+  <text x="552.0" y="258.3" class="td">长度一致</text>
+</svg>

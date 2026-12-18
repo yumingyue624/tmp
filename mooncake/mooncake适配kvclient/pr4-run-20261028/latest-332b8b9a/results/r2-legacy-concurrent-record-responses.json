@@ -1,0 +1,154 @@
+[
+  {
+    "index": 0,
+    "elapsed": 1.1496673789806664,
+    "prompt_tokens": 605,
+    "completion_tokens": 16,
+    "text": " __________\nAnswer:\nPrefix caching reduces decode latency in large language model serving by",
+    "response": {
+      "id": "cmpl-85aa0b3dd7e8ca4b",
+      "object": "text_completion",
+      "created": 1793266370,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " __________\nAnswer:\nPrefix caching reduces decode latency in large language model serving by",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 605,
+        "total_tokens": 621,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 1,
+    "elapsed": 1.1511229411698878,
+    "prompt_tokens": 590,
+    "completion_tokens": 16,
+    "text": " The prefill phase is the initial phase where the model is trained to learn the",
+    "response": {
+      "id": "cmpl-b421b0530d2c6dae",
+      "object": "text_completion",
+      "created": 1793266370,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The prefill phase is the initial phase where the model is trained to learn the",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 590,
+        "total_tokens": 606,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 2,
+    "elapsed": 1.1504130051471293,
+    "prompt_tokens": 552,
+    "completion_tokens": 16,
+    "text": " The attention keys and values are stored in the attention layer of the transformer. ",
+    "response": {
+      "id": "cmpl-bda5a70748353873",
+      "object": "text_completion",
+      "created": 1793266370,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The attention keys and values are stored in the attention layer of the transformer. ",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 552,
+        "total_tokens": 568,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 3,
+    "elapsed": 1.1506811268627644,
+    "prompt_tokens": 533,
+    "completion_tokens": 16,
+    "text": " The tensor parallelism splits the KV cache across devices by using the tensor structure to",
+    "response": {
+      "id": "cmpl-84badcf0470e7dd6",
+      "object": "text_completion",
+      "created": 1793266370,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The tensor parallelism splits the KV cache across devices by using the tensor structure to",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 533,
+        "total_tokens": 549,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

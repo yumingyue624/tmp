@@ -1,0 +1,34 @@
+STORE_MODULE /workspace/python-pr4/mooncake/store.so
+[2026-10-28 09:32:06.288524][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [21054,21054][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:32:06.288536][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [21054,21054][kv_transport_impl.cc:140,Init]
+[W1028 09:32:06.966688408 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1028 09:32:06.640789 21054 client_metric.cpp:67] Client metrics enabled (default enabled)
+I1028 09:32:06.640843 21054 client_metric.cpp:68] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I1028 09:32:06.644111 21054 client_service.cpp:446] client_id=6577055866718288472-6353188999135354757
+I1028 09:32:06.644136 21054 client_service.cpp:460] Client metrics enabled but reporting disabled (interval=0)
+I1028 09:32:06.645632 21054 client_service.cpp:1085] Storage root directory is not set. persisting data is disabled.
+I1028 09:32:06.645707 21054 transfer_engine_impl.cpp:1140] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1028 09:32:06.645743 21054 transfer_engine_impl.cpp:146] Transfer Engine parseHostNameWithPort. server_name: 127.0.0.1 port: 13225
+I1028 09:32:06.645838 21054 transfer_engine_impl.cpp:213] Transfer Engine RPC using P2P handshake, listening on 127.0.0.1:15391
+E1028 09:32:06.646001 21054 transfer_metadata.cpp:1300] Local segment descriptor not found
+I1028 09:32:06.646049 21054 tcp_transport.cpp:433] TcpTransport: listen on port 16522
+I1028 09:32:06.646209 21054 tcp_transport.cpp:449] TcpTransport: I/O pool started with 1 thread(s)
+I1028 09:32:06.646219 21054 transfer_engine_impl.cpp:249] MC_FORCE_TCP is set, using TCP transport only
+I1028 09:32:06.646222 21054 client_service.cpp:879] Transfer engine auto discovery is disabled for protocol: tcp
+W1028 09:32:06.646227 21054 transfer_engine_impl.cpp:529] Transport tcp already installed
+I1028 09:32:06.647204 21054 transfer_task.cpp:963] MC_STORE_MEMCPY not set, auto-detected: TCP-only environment, memcpy enabled
+I1028 09:32:06.647225 21054 real_client.cpp:1000] Successfully created client on port 13225 after 1 attempt(s)
+[2026-10-28 09:32:06.648022][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [21054,21054][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:32:06.648038][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [21054,21054][kv_transport_impl.cc:140,Init]
+I1028 09:32:06.650329 21054 real_client.cpp:1051] Registering local memory: 8388608 bytes
+I1028 09:32:06.650525 21054 real_client.cpp:1184] Mounting segment: 67108864 bytes, 67108864 of 67108864
+PASS keyed query and complete direct Device load
+PASS multiple Slice load
+PASS session exact ranges
+PASS mixed native/external batch load
+[2026-10-28 09:32:06.667897][KV][E] ASU fake backend failed to open load file nodeId=0 key=59420e4154abf754 path=/workspace/fake-store/asu-0/08a9ba2ee6964cc3.bin. [21054,21119][fake_trans_provider.cc:441,LoadBytes]
+[2026-10-28 09:32:06.667918][KV][E] ASU client transport task failed: client_task_id=9 op=batch_load nodeId=1 transport_task_id=9 item_count=1 code=5 message=transport task partially failed. [21054,21125][task_manager.cc:247,Finalize]
+PASS GC between query and load returns failure
+I1028 09:32:08.750656 21054 transfer_metadata.cpp:770] removeSegmentDesc 127.0.0.1:15391 finish
+MC_PROBE_DONE

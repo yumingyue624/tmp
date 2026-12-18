@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="894" viewBox="0 0 1200 894">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="34" y="56.0" font-family="Microsoft YaHei, sans-serif" font-size="32" fill="#182737" text-anchor="start">Put session 生命周期</text>
+<text x="34" y="88.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#465a70" text-anchor="start">RealClient 按 key 管理会话。范围写入可重复调用。</text>
+<rect x="44" y="113" width="1112" height="120" fill="#f2f5f8" stroke="#8c9bad" stroke-width="2"/>
+<text x="600.0" y="148.0" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#182737" text-anchor="middle">Start · 申请副本并创建会话</text>
+<rect x="67" y="155" width="517" height="66" fill="#edf5fc" stroke="#5485af" stroke-width="2"/>
+<text x="325.5" y="188.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">有内存副本</text>
+<text x="325.5" y="217.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">建立普通会话</text>
+<rect x="616" y="155" width="517" height="66" fill="#fff3e2" stroke="#c87824" stroke-width="2"/>
+<text x="874.5" y="188.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">申请失败或无内存副本</text>
+<text x="874.5" y="217.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">启用外部后端且参数有效时建立仅外部会话</text>
+<path d="M600 233L600 265 M595.4711371462093 256.0843171180467L600 265L604.5288628537907 256.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<rect x="44" y="265" width="1112" height="283" fill="#f2f5f8" stroke="#8c9bad" stroke-width="2"/>
+<text x="600.0" y="300.0" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#182737" text-anchor="middle">范围写入 · 校验偏移与长度，增加在途计数</text>
+<rect x="67" y="324" width="517" height="78" fill="#fff3e2" stroke="#c87824" stroke-width="2"/>
+<text x="325.5" y="357.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">外部路径 · 先提交</text>
+<text x="325.5" y="386.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">当前可用时调用 KVClient 写入指定范围</text>
+<rect x="616" y="324" width="517" height="78" fill="#edf5fc" stroke="#5485af" stroke-width="2"/>
+<text x="874.5" y="357.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">原生路径 · 随后执行</text>
+<text x="874.5" y="386.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">原生副本可用时执行范围传输</text>
+<path d="M326 402L326 433 M321.47113714620934 424.0843171180467L326 433L330.52886285379066 424.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<path d="M874 402L874 433 M869.4711371462093 424.0843171180467L874 433L878.5288628537907 424.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<rect x="67" y="433" width="1066" height="90" fill="#edf8f3" stroke="#51967d" stroke-width="2"/>
+<text x="600.0" y="464.0" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#182737" text-anchor="middle">等待外部任务，记录每条路径的首次错误</text>
+<text x="600.0" y="499.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">累计失败的路径停止接收后续范围。状态写入后释放在途计数。</text>
+<path d="M600 548L600 580 M595.4711371462093 571.0843171180467L600 580L604.5288628537907 571.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<rect x="44" y="580" width="1112" height="82" fill="#f2f5f8" stroke="#8c9bad" stroke-width="2"/>
+<text x="600.0" y="613.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">会话关闭</text>
+<text x="600.0" y="642.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">停止接收新范围并等待在途写入结束。</text>
+<path d="M311 662L311 703 M306.47113714620934 694.0843171180467L311 703L315.52886285379066 694.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<path d="M888 662L888 703 M883.4711371462093 694.0843171180467L888 703L892.5288628537907 694.0843171180467" fill="none" stroke="#465a70" stroke-width="2"/>
+<rect x="44" y="703" width="534" height="127" fill="#edf5fc" stroke="#5485af" stroke-width="2"/>
+<text x="311.0" y="736.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">End · 提交会话</text>
+<text x="311.0" y="765.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">原生写入成功时提交内存副本。</text>
+<text x="311.0" y="787.1" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">原生写入失败时撤销预留并结合外部状态返回。</text>
+<text x="311.0" y="809.2" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">仅外部会话按累计外部结果返回。</text>
+<rect x="622" y="703" width="534" height="127" fill="#fff3e2" stroke="#c87824" stroke-width="2"/>
+<text x="889.0" y="736.0" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#182737" text-anchor="middle">Revoke · 撤销会话</text>
+<text x="889.0" y="765.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">撤销原生预留副本并清理会话。</text>
+<text x="889.0" y="787.1" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">仅外部会话直接清理本地记录。</text>
+<text x="600.0" y="867.0" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#465a70" text-anchor="middle">外部数据在范围写入阶段提交。已写入的外部范围由 KVClient 管理。</text>
+</svg>

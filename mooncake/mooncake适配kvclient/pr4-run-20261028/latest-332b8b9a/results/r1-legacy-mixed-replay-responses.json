@@ -1,0 +1,154 @@
+[
+  {
+    "index": 0,
+    "elapsed": 1.0528222490102053,
+    "prompt_tokens": 148,
+    "completion_tokens": 16,
+    "text": " Why can a key value cache avoid repeating transformer prefill work?  __________",
+    "response": {
+      "id": "cmpl-af644150fb795295",
+      "object": "text_completion",
+      "created": 1793266187,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " Why can a key value cache avoid repeating transformer prefill work?  __________",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 148,
+        "total_tokens": 164,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 1,
+    "elapsed": 0.9151299553923309,
+    "prompt_tokens": 708,
+    "completion_tokens": 16,
+    "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+    "response": {
+      "id": "cmpl-8d5d3ddd2b71331f",
+      "object": "text_completion",
+      "created": 1793266188,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 708,
+        "total_tokens": 724,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 2,
+    "elapsed": 0.8662542849779129,
+    "prompt_tokens": 708,
+    "completion_tokens": 16,
+    "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+    "response": {
+      "id": "cmpl-abfc351945e2a88e",
+      "object": "text_completion",
+      "created": 1793266189,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 708,
+        "total_tokens": 724,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 3,
+    "elapsed": 0.9569068867713213,
+    "prompt_tokens": 1268,
+    "completion_tokens": 16,
+    "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+    "response": {
+      "id": "cmpl-91ac12fbbc67b6e3",
+      "object": "text_completion",
+      "created": 1793266190,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The key value cache can avoid repeating transformer prefill work because it stores the key",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 1268,
+        "total_tokens": 1284,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

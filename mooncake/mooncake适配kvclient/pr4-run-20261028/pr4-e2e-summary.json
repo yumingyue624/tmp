@@ -1,0 +1,70 @@
+{
+  "container": "mc_kvclient_nt",
+  "host": "110.138.0.3",
+  "image": "quay.io/ascend/vllm-ascend:v0.30.0rc2",
+  "cann": "9.2.0",
+  "vllm": "0.30.0 (ced6857afa0ea7b2e3f0846a62e1394e90f15607)",
+  "vllm_ascend_commit": "8fde6d4e335fe300e2b949aab0e31659cce0811d",
+  "mooncake_pr_head": "eac74ed778485b6a8f89c0eeec7ec92d441a02df",
+  "mooncake_test_patch": "results/pr4-legacy-offset.patch (test-only, container checkout)",
+  "kvclient_sdk": "/workspace/build-kvclient/sdk/src/libkv_client.so (RUNTIME_ENVIRONMENT=ascend, FAKE provider)",
+  "connector": "MooncakeStoreConnector (image bundled vllm mooncake connector)",
+  "device": {
+    "ASCEND_RT_VISIBLE_DEVICES": "3",
+    "logical_device": 0
+  },
+  "store_config": "/workspace/config/kvclient-pr4.conf",
+  "fake_store": "/workspace/fake-store-pr4",
+  "layout": "no external_store_options layout fields (legacy full-string key, offset=cumulative)",
+  "keys": {
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231": {
+      "file": "asu-0/ca4fef95b3bd3bc7.bin",
+      "slices": 56,
+      "slice_bytes": 262144,
+      "slice_offsets": "i*262144 for i in 0..55",
+      "object_bytes": 14680064,
+      "file_content_matches_hbm": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d": {
+      "file": "asu-0/3f23fbdda6348dc2.bin",
+      "slices": 56,
+      "slice_bytes": 262144,
+      "slice_offsets": "i*262144 for i in 0..55",
+      "object_bytes": 14680064,
+      "file_content_matches_hbm": true
+    }
+  },
+  "stage_a": {
+    "http_ok": true,
+    "prompt_tokens": 358,
+    "completion_tokens": 16,
+    "elapsed_s": 1.004,
+    "text": " Why can a key value cache avoid repeating transformer prefill work?  Because it",
+    "put_return": [
+      0,
+      0
+    ],
+    "files_verified": true,
+    "total_bytes": 29360128
+  },
+  "stage_b": {
+    "fresh_master": true,
+    "fresh_vllm_process": true,
+    "record_loaded_keys": 2,
+    "exists_hits": 2,
+    "load_results": [
+      14680064,
+      14680064
+    ],
+    "byte_check_mismatches": 0,
+    "no_put_during_replay": true,
+    "elapsed_s": 1.042,
+    "text": " Why can a key value cache avoid repeating transformer prefill work?  Because it",
+    "files_unchanged_mtime": "2026-10-28 09:39:43"
+  },
+  "head_as_is_observation": {
+    "stage_a_file_bytes": 262144,
+    "expected_bytes": 14680064,
+    "cause": "AppendStoreEntries initialises object_offset=0 and only advances logical_offset when a layout is configured (kvclient_backend.cpp:515,537)"
+  }
+}

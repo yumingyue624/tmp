@@ -1,0 +1,87 @@
+{
+  "record": "/workspace/results/s3-layout-degenerate-record.json",
+  "store_dir": "/workspace/fake-store-pr4/s3-layout-degenerate",
+  "all_match": true,
+  "keys": {
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231": {
+      "file": "d474ae3ffd48c591.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": {
+        "layer_bytes": 524288,
+        "slot_bytes": 524288,
+        "groups": 1,
+        "first_offset": 0,
+        "last_end": 14680064
+      },
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d": {
+      "file": "00b181c289130afa.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": {
+        "layer_bytes": 524288,
+        "slot_bytes": 524288,
+        "groups": 1,
+        "first_offset": 0,
+        "last_end": 14680064
+      },
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a": {
+      "file": "b39070fe3fbf8e09.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": {
+        "layer_bytes": 524288,
+        "slot_bytes": 524288,
+        "groups": 1,
+        "first_offset": 0,
+        "last_end": 14680064
+      },
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@99fc802dfcd62b8b46b52f1489bdff90dd0e9c328e836628fdb76cfbcb317a95": {
+      "file": "9d36ef3e2c4d42b5.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": {
+        "layer_bytes": 524288,
+        "slot_bytes": 524288,
+        "groups": 1,
+        "first_offset": 0,
+        "last_end": 14680064
+      },
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:0@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d": {
+      "file": "44d9ffe75361619b.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": {
+        "layer_bytes": 524288,
+        "slot_bytes": 524288,
+        "groups": 1,
+        "first_offset": 0,
+        "last_end": 14680064
+      },
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    }
+  }
+}

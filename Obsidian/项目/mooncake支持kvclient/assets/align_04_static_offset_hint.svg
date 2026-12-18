@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -36.0 1396.0 748.0" width="1396" height="748" style="background:#ffffff">
+<defs>
+<marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
+<marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
+<marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8"/></marker>
+<marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+</defs>
+<rect x="-36.0" y="-36.0" width="1396.0" height="748.0" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">分段偏移映射表：批内栈上 hint 区间快路径流程</text>
+<text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">只读分段偏移映射表（rawEnds[K] + cumPads[K+1] 含 0 哨兵）+ 栈上 hint：顺序与同层批量均摊 O(1)，乱序回退 O(log K)</text>
+<rect x="16.0" y="96.0" width="1308.0" height="186.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="32.0" y="108.0" width="723.0" height="34.0" rx="8.5" ry="8.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00"/>
+<text x="393.5" y="126.8" fill="#334155" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">只读分段偏移映射表与区间划分（以 GLM-5.2 为例：K = 21，共 344 B 常驻 L1 Cache）</text>
+<rect x="36.0" y="152.0" width="290.0" height="82.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00"/>
+<text x="181.0" y="175.0" fill="#334155" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">hint = 0 · 区间 [0, 100,608)</text>
+<text x="181.0" y="199.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L0 主 KV / L0 K / L0 Scale</text>
+<text x="181.0" y="214.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">cumPads[0] = +0 B（哨兵）</text>
+<rect x="344.0" y="152.0" width="304.0" height="82.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.8" opacity="1.00"/>
+<text x="496.0" y="175.0" fill="#065f46" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">hint = 1 · 区间 [100,608, 201,216)</text>
+<text x="496.0" y="199.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L1 主 KV / L1 K / L1 Scale（同层全落此段）</text>
+<text x="496.0" y="214.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">cumPads[1] = +256 B</text>
+<rect x="666.0" y="152.0" width="304.0" height="82.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="818.0" y="175.0" fill="#1e3a8a" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">hint = 2 · 区间 [201,216, 301,824)</text>
+<text x="818.0" y="199.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L2 主 KV / L2 K / L2 Scale（跨 1 点即达）</text>
+<text x="818.0" y="214.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">cumPads[2] = +512 B</text>
+<rect x="1014.0" y="152.0" width="290.0" height="82.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="2.0" opacity="1.00"/>
+<text x="1159.0" y="175.0" fill="#3730a3" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">hint = 21 · [6,647,040, +∞)</text>
+<text x="1159.0" y="199.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L75 ~ L77 复用 top-k 层主 KV</text>
+<text x="1159.0" y="214.0" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">cumPads[21] = +5,376 B</text>
+<text x="992.0" y="196.6" fill="#64748b" font-size="18.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">···</text>
+<text x="336.0" y="256.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawEnds[0] = 100,608</text>
+<text x="658.0" y="256.6" fill="#15803d" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawEnds[1] = 201,216</text>
+<text x="1008.0" y="256.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawEnds[20] = 6,647,040</text>
+<rect x="16.0" y="304.0" width="1308.0" height="372.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<rect x="32.0" y="316.0" width="860.0" height="34.0" rx="8.5" ry="8.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1.00"/>
+<text x="462.0" y="334.8" fill="#334155" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">ResolveAsuOffset(plan, rawOffset, hint) 三级查询路径（hint 为栈上局部变量，零跨批持久状态）</text>
+<rect x="36.0" y="364.0" width="228.0" height="82.0" rx="12.0" ry="12.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00"/>
+<text x="150.0" y="387.5" fill="#334155" font-size="13.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">输入：rawOffset + 栈上 hint</text>
+<text x="150.0" y="411.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">等长模式先走 uniformRawLen 公式</text>
+<text x="150.0" y="425.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">全对齐表空时直接返回 rawOffset</text>
+<rect x="36.0" y="476.0" width="228.0" height="174.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="150.0" y="518.0" fill="#065f46" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">为何逐层批量几乎 100% 命中？</text>
+<text x="150.0" y="541.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">Layer 1 全部 3 片起点均 &lt; 201,216：</text>
+<text x="150.0" y="555.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• L1 主 KV：100,608</text>
+<text x="150.0" y="569.1" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• L1 Indexer K：184,576</text>
+<text x="150.0" y="582.9" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">• L1 Scale：200,960</text>
+<text x="150.0" y="596.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">整批 64 block 全落 hint = 1 区间</text>
+<text x="150.0" y="610.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">仅首条定位，余下 191 条均 O(1)</text>
+<ellipse cx="312.0" cy="368.0" rx="13.0" ry="13.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
+<text x="312.0" y="369.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">1</text>
+<rect x="336.0" y="364.0" width="372.0" height="82.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="522.0" y="394.4" fill="#065f46" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">快路径 1：仍落在当前 hint 区间？</text>
+<text x="522.0" y="418.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawEnds[hint - 1] &lt;= rawOffset &lt; rawEnds[hint]</text>
+<rect x="772.0" y="364.0" width="244.0" height="82.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
+<text x="894.0" y="394.4" fill="#065f46" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">O(1) 直接返回（hint 不变）</text>
+<text x="894.0" y="419.0" fill="#475569" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawOffset + cumPads[hint]</text>
+<rect x="1040.0" y="364.0" width="264.0" height="82.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="1172.0" y="387.5" fill="#065f46" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">适用：同层 3 片 / Shared 层 / 批量写</text>
+<text x="1172.0" y="410.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">逐层 64 block 批量：191/192 命中</text>
+<text x="1172.0" y="424.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2 次整数比较（&lt; 2 ns）</text>
+<ellipse cx="312.0" cy="478.0" rx="13.0" ry="13.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
+<text x="312.0" y="479.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
+<rect x="336.0" y="474.0" width="372.0" height="82.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="522.0" y="504.4" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">快路径 2：顺序跨过 1 个补齐点？</text>
+<text x="522.0" y="528.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawEnds[hint] &lt;= rawOffset &lt; rawEnds[hint + 1]</text>
+<rect x="772.0" y="474.0" width="244.0" height="82.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00"/>
+<text x="894.0" y="504.4" fill="#1e3a8a" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">O(1) 顺推 ++hint 后返回</text>
+<text x="894.0" y="529.0" fill="#475569" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawOffset + cumPads[++hint]</text>
+<rect x="1040.0" y="474.0" width="264.0" height="82.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="1172.0" y="497.5" fill="#1e3a8a" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">适用：整块顺序写跨 Scale 边界</text>
+<text x="1172.0" y="520.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">整块 120 片：99 次路径1 + 21 次路径2</text>
+<text x="1172.0" y="534.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">全程 0 次二分查找</text>
+<ellipse cx="312.0" cy="586.0" rx="13.0" ry="13.0" fill="#d97706" stroke="#d97706" stroke-width="1.0" opacity="1.00"/>
+<text x="312.0" y="587.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
+<rect x="336.0" y="582.0" width="372.0" height="74.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="522.0" y="608.4" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">兜底路径：乱序或跨层跳转</text>
+<text x="522.0" y="632.6" fill="#475569" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">std::upper_bound(rawEnds, rawOffset)</text>
+<rect x="772.0" y="582.0" width="244.0" height="74.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00"/>
+<text x="894.0" y="608.4" fill="#92400e" font-size="13.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">O(log K) 更新 hint 后返回</text>
+<text x="894.0" y="633.0" fill="#475569" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">rawOffset + cumPads[hint]</text>
+<rect x="1040.0" y="582.0" width="264.0" height="74.0" rx="12.0" ry="12.0" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
+<text x="1172.0" y="601.5" fill="#92400e" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">适用：多线程乱序 / 首批首条定位</text>
+<text x="1172.0" y="624.6" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">GLM-5.2 最多 5 次比较（&lt; 15 ns）</text>
+<text x="1172.0" y="638.4" fill="#475569" font-size="11.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">定位后后续条目立即切回快路径 1</text>
+<polyline points="264.0,405.0 336.0,405.0" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_2)"/>
+<polyline points="708.0,405.0 772.0,405.0" fill="none" stroke="#10b981" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_0)"/>
+<rect x="718.0" y="379.0" width="44.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="740.0" y="392.5" fill="#10b981" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">命中</text>
+<polyline points="708.0,515.0 772.0,515.0" fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
+<rect x="718.0" y="489.0" width="44.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="740.0" y="502.5" fill="#3b82f6" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">命中</text>
+<polyline points="708.0,619.0 772.0,619.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_3)"/>
+<rect x="718.0" y="593.0" width="44.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="740.0" y="606.5" fill="#d97706" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">定位</text>
+<polyline points="522.0,446.0 522.0,474.0" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_2)"/>
+<rect x="524.5" y="448.0" width="59.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="554.0" y="461.5" fill="#94a3b8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">未命中</text>
+<polyline points="522.0,556.0 522.0,582.0" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linejoin="round" opacity="1.00" stroke-dasharray="8 6" marker-end="url(#arrow_2)"/>
+<rect x="524.5" y="557.0" width="59.0" height="24.0" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="554.0" y="570.5" fill="#94a3b8" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">未命中</text>
+</svg>

@@ -1,0 +1,59 @@
+script artifacts: /workspace/results/sdk/run-20261028-093140-20720
++ /workspace/build-kvclient/sdk/kv_test/kv-test store --configpath /workspace/results/sdk/run-20261028-093140-20720/kv-test.conf --key fb1 --check
+[2026-10-28 09:31:40.522077][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20733,20733][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:40.522100][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20733,20733][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=store
+config=/workspace/results/sdk/run-20261028-093140-20720/kv-test.conf
+check: checked=1 passed=1 failed=0 key=6662310000000000 expected=digest=52792ee86a8e334c actual=digest=52792ee86a8e334c
++ /workspace/build-kvclient/sdk/kv_test/kv-test exist --configpath /workspace/results/sdk/run-20261028-093140-20720/kv-test.conf --key fb1
+[2026-10-28 09:31:42.512695][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20757,20757][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:42.512710][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20757,20757][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=exist
+config=/workspace/results/sdk/run-20261028-093140-20720/kv-test.conf
+exist: key=fb1 result=exists
++ /workspace/build-kvclient/sdk/kv_test/kv-test retrieve --configpath /workspace/results/sdk/run-20261028-093140-20720/kv-test.conf --key fb1 --check
+[2026-10-28 09:31:44.321268][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20782,20782][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:44.321284][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20782,20782][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=retrieve
+config=/workspace/results/sdk/run-20261028-093140-20720/kv-test.conf
+check: checked=1 passed=1 failed=0 key=6662310000000000 expected=digest=52792ee86a8e334c actual=digest=52792ee86a8e334c
++ /workspace/build-kvclient/sdk/kv_test/kv-test delete --configpath /workspace/results/sdk/run-20261028-093140-20720/kv-test.conf --key fb1 --check
+[2026-10-28 09:31:46.128730][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20806,20806][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:46.128745][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20806,20806][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=delete
+config=/workspace/results/sdk/run-20261028-093140-20720/kv-test.conf
+check: checked=1 passed=1 failed=0 key=6662310000000000 expected=exists=false actual=exists=false
++ /workspace/build-kvclient/sdk/kv_test/kv-test exist --configpath /workspace/results/sdk/run-20261028-093140-20720/kv-test.conf --key fb1
+[2026-10-28 09:31:47.933044][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20830,20830][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:47.933059][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20830,20830][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=exist
+config=/workspace/results/sdk/run-20261028-093140-20720/kv-test.conf
+exist: key=fb1 result=missing
+[32mfake_backend single ASU flow passed[0m
+script artifacts: /workspace/results/sdk/run-20261028-093149-20853
++ /workspace/build-kvclient/sdk/kv_test/kv-test store --configpath /workspace/results/sdk/run-20261028-093149-20853/kv-test.conf --prefix m --key-start 0 --key-end 63 --check
+[2026-10-28 09:31:50.284159][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20866,20866][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:50.284176][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20866,20866][kv_transport_impl.cc:140,Init]
+[2026-10-28 09:31:50.285505][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20866,20866][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:50.285510][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20866,20866][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=store
+config=/workspace/results/sdk/run-20261028-093149-20853/kv-test.conf
+check: checked=64 passed=64 failed=0 key=6d36330000000000 expected=digest=7231f55aeefa6458 actual=digest=7231f55aeefa6458
++ /workspace/build-kvclient/sdk/kv_test/kv-test exist --configpath /workspace/results/sdk/run-20261028-093149-20853/kv-test.conf --prefix m --key-start 0 --key-end 63
+[2026-10-28 09:31:52.122072][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20897,20897][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:52.122098][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20897,20897][kv_transport_impl.cc:140,Init]
+[2026-10-28 09:31:52.123245][KV][I] AsuTransportImpl::Init ServerKvCapabilities group=0 queueNum=0 ioQueueDepth=0 ioQueueKeyConcurrency=0 connectionKeyConcurrency=0 singleValueMaxBytes=0 batchValueMaxBytes=0 batchStoreKeys=0 batchLoadKeys=0 deleteKeys=0 queryKeys=0 keyLength=0 kvCapabilities=0 [20897,20897][kv_transport_impl.cc:120,Init]
+[2026-10-28 09:31:52.123251][KV][I] AsuTransportImpl::Init effective batch limits: store=110 load=110 delete=254 query=256 [20897,20897][kv_transport_impl.cc:140,Init]
+[32mkv-test: succeeded[0m
+command=exist
+config=/workspace/results/sdk/run-20261028-093149-20853/kv-test.conf
+exist: total=64 exists=64 missing=0
+[32mfake_backend multi ASU store namespace passed[0m
+
+SDK_SMOKE_DONE

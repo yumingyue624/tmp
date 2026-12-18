@@ -1,0 +1,154 @@
+[
+  {
+    "index": 0,
+    "elapsed": 1.2938469173386693,
+    "prompt_tokens": 605,
+    "completion_tokens": 16,
+    "text": " The prefix caching reduces decode latency in large language model serving by storing the prefix information",
+    "response": {
+      "id": "cmpl-afdd9d2f27df7125",
+      "object": "text_completion",
+      "created": 1793266535,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The prefix caching reduces decode latency in large language model serving by storing the prefix information",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 605,
+        "total_tokens": 621,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 1,
+    "elapsed": 1.1812922558747232,
+    "prompt_tokens": 590,
+    "completion_tokens": 16,
+    "text": " The prefill phase is the initial phase where the model is trained to learn the",
+    "response": {
+      "id": "cmpl-9f28cf6b95341788",
+      "object": "text_completion",
+      "created": 1793266535,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The prefill phase is the initial phase where the model is trained to learn the",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 590,
+        "total_tokens": 606,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 2,
+    "elapsed": 1.2932764519937336,
+    "prompt_tokens": 552,
+    "completion_tokens": 16,
+    "text": " The attention keys and values are stored in the attention layer of the transformer. ",
+    "response": {
+      "id": "cmpl-b2a1b0132adae43b",
+      "object": "text_completion",
+      "created": 1793266535,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The attention keys and values are stored in the attention layer of the transformer. ",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 552,
+        "total_tokens": 568,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  },
+  {
+    "index": 3,
+    "elapsed": 1.293817587196827,
+    "prompt_tokens": 533,
+    "completion_tokens": 16,
+    "text": " The tensor parallelism splits the KV cache across devices by using the tensor structure to",
+    "response": {
+      "id": "cmpl-87a8601d4e5d4672",
+      "object": "text_completion",
+      "created": 1793266535,
+      "model": "mc-kvclient-test",
+      "choices": [
+        {
+          "index": 0,
+          "text": " The tensor parallelism splits the KV cache across devices by using the tensor structure to",
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.30.0-f01be82a",
+      "usage": {
+        "prompt_tokens": 533,
+        "total_tokens": 549,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    }
+  }
+]

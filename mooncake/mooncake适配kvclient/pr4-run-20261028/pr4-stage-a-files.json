@@ -1,0 +1,27 @@
+{
+  "record": "/workspace/results/pr4-stage-record.json",
+  "store_dir": "/workspace/fake-store-pr4",
+  "all_match": true,
+  "keys": {
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@445e5a0365161fdd2d1143ae4af389f4aa8acfb25a098efdb0cd2ee5479f2231": {
+      "file": "ca4fef95b3bd3bc7.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@tp_rank:0@pcp0@dcp0@pp_rank:0@group:0@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d": {
+      "file": "3f23fbdda6348dc2.bin",
+      "expected_bytes": 14680064,
+      "slices": 56,
+      "offset_layout": "cumulative",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    }
+  }
+}

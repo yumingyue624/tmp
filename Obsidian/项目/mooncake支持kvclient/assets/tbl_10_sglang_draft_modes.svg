@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="554" viewBox="0 0 920 554">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .th { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #475569; }
+      .td { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; fill: #1e293b; }
+      .td-bold { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .td-sub { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; fill: #334155; }
+      .mono-bold { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+      .code-text { font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 11.5px; fill: #1e3a8a; }
+      .badge-text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.2px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="10" y="8" width="900" height="536" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="28" y="34" class="title">SGLang Draft 层 4 种表示模式与同 Key 不等长触发条件</text>
+  <text x="28" y="52" class="sub">依据 HiCacheDraftMode（base_spec_worker.py）整理：对比卸载形态、适用模型与 512 B 对齐影响</text>
+  <rect x="10.6" y="64" width="898.8" height="36" fill="#f8fafc"/>
+  <line x1="10" y1="64" x2="910" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="10" y1="100" x2="910" y2="100" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32.0" y="87" class="th">Draft 模式</text>
+  <text x="142.0" y="87" class="th">核心表示方式</text>
+  <text x="386.0" y="87" class="th">适用模型 / 典型场景</text>
+  <text x="608.0" y="87" class="th">同 Key 内 Slice 是否不等长</text>
+  <text x="32.0" y="147.3" class="mono-bold" style="fill:#0f172a">PACKED</text>
+  <text x="32.0" y="167.2" class="td-sub">追加层</text>
+  <text x="142.0" y="138.6" class="td">将 draft 层 buffer 直接追加拼在</text>
+  <text x="142.0" y="157.1" class="td">target 同一个 Key 末尾（如 78 层 →</text>
+  <text x="142.0" y="175.6" class="td">78+1 层）</text>
+  <text x="386.0" y="129.3" class="td">GLM-5.2 / GLM-5.3（MTP 拼进</text>
+  <text x="386.0" y="147.8" class="td">_k 与 _indexer）；</text>
+  <text x="386.0" y="166.3" class="td">DeepSeek-V4.1-Flash（MTP /</text>
+  <text x="386.0" y="184.8" class="td">DSpark 拼进 SWA）</text>
+  <rect x="608.0" y="110.8" width="90" height="22" rx="11" fill="#dcfce7"/>
+  <text x="653.0" y="126.0" class="badge-text" fill="#15803d" text-anchor="middle">默认配置等长</text>
+  <text x="608.0" y="152.6" class="td">仅显式指定异构</text>
+  <text x="608.0" y="171.1" class="td">--speculative-draft-kv-cache-dtype 或</text>
+  <text x="608.0" y="189.6" class="td">DSV4 开启 DSpark 时不等长</text>
+  <rect x="10.6" y="205" width="898.8" height="105" fill="#fcfdff"/>
+  <line x1="24" y1="205" x2="896" y2="205" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="252.3" class="mono-bold" style="fill:#0f172a">SIDECAR</text>
+  <text x="32.0" y="272.2" class="td-sub">独立 Key</text>
+  <text x="142.0" y="243.6" class="td">不混入 target Key，单独注册</text>
+  <text x="142.0" y="262.1" class="td">PoolName.DRAFT 生成独立</text>
+  <text x="142.0" y="280.6" class="td">Mooncake Key</text>
+  <text x="386.0" y="243.6" class="td">GLM-5.3-Flash（main 主线</text>
+  <text x="386.0" y="262.1" class="td">_sidecar_draft_entries）；</text>
+  <text x="386.0" y="280.6" class="td">EAGLE3 等独立 draft 模型</text>
+  <rect x="608.0" y="215.8" width="142" height="22" rx="11" fill="#fef3c7"/>
+  <text x="679.0" y="230.9" class="badge-text" fill="#b45309" text-anchor="middle">仅 MXFP8 MHA 不等长</text>
+  <text x="608.0" y="257.6" class="td">不污染 target Key；独立 DRAFT Key 仅</text>
+  <text x="608.0" y="276.1" class="td">MXFP8 MHA（payload 与 scale 差 32×）不</text>
+  <text x="608.0" y="294.6" class="td">等长</text>
+  <line x1="24" y1="310" x2="896" y2="310" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="348.3" class="mono-bold" style="fill:#0f172a">FUSED</text>
+  <text x="32.0" y="368.2" class="td-sub">Slot 内融合</text>
+  <text x="142.0" y="339.6" class="td">将 draft KV 作为额外 region 嵌进</text>
+  <text x="142.0" y="358.1" class="td">target 每个物理 slot / page</text>
+  <text x="142.0" y="376.6" class="td">envelope 内部</text>
+  <text x="386.0" y="339.6" class="td">开启 --enable-unified-memory 时</text>
+  <text x="386.0" y="358.1" class="td">的独立 draft checkpoint（当前 4</text>
+  <text x="386.0" y="376.6" class="td">模型 Direct Linker 未走此路径）</text>
+  <rect x="608.0" y="321.0" width="67" height="22" rx="11" fill="#dbeafe"/>
+  <text x="641.5" y="336.2" class="badge-text" fill="#1d4ed8" text-anchor="middle">整页等长</text>
+  <text x="608.0" y="362.8" class="td">整页 envelope 卸载等长；若按异构 part 拆</text>
+  <text x="608.0" y="381.3" class="td">多 slice 写同 Key 则不等长</text>
+  <rect x="10.6" y="397" width="898.8" height="87" fill="#fcfdff"/>
+  <line x1="24" y1="397" x2="896" y2="397" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="32.0" y="435.3" class="mono-bold" style="fill:#0f172a">NONE</text>
+  <text x="32.0" y="455.2" class="td-sub">不持久化</text>
+  <text x="142.0" y="435.8" class="td">Draft KV 仅驻留设备临时环/局部池</text>
+  <text x="142.0" y="454.3" class="td">，不写入外存</text>
+  <text x="386.0" y="426.6" class="td">DeepSeek-V4.1-Flash（encoder</text>
+  <text x="386.0" y="445.1" class="td">SWA replay 丢弃 draft SWA）；</text>
+  <text x="386.0" y="463.6" class="td">DFlash ring</text>
+  <rect x="608.0" y="408.0" width="56" height="22" rx="11" fill="#f1f5f9"/>
+  <text x="636.0" y="423.2" class="badge-text" fill="#475569" text-anchor="middle">无影响</text>
+  <text x="608.0" y="449.8" class="td">不向 Mooncake 卸载，不影响任何 Key 的</text>
+  <text x="608.0" y="468.3" class="td">slice 布局</text>
+  <line x1="10" y1="484" x2="910" y2="484" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="506" class="footnote">注：仅当「不等长 Key 内包含非 512 B 倍数的 slice」时才会破坏无状态等长换算；若同 Key 内各 slice 本身均为 512 B 倍数（如主 KV、GLM-5.3-Flash 的</text>
+  <text x="28" y="523" class="footnote">MAMBA），全程 0 B 空隙（asu_offset = raw_offset）。</text>
+</svg>

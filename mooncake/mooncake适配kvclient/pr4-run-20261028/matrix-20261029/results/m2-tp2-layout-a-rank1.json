@@ -1,0 +1,41 @@
+{
+  "record": "/workspace/results/m2-tp2-layout-record-dev1.json",
+  "rank": 1,
+  "mode": "layout",
+  "all_match": true,
+  "keys": {
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d": {
+      "file": "9d44fa9b30077000.bin",
+      "base": 7340032,
+      "slices": 56,
+      "expected_end": 14680064,
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@03a34ab7c84cc22ac9fad7ed27d4ecfc591d57c5109f7be0fcf19147eaab896d",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a": {
+      "file": "08f08963dc6275f8.bin",
+      "base": 7340032,
+      "slices": 56,
+      "expected_end": 14680064,
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@f257cd57d6b6dbda9f825142bf901620fef9b5e9e1dbe7c785aaad0a0f04c83a",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    },
+    "Qwen3-0.6B@dcp:0@head_or_tp_rank:1@pp_rank:0@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d": {
+      "file": "07c8da64e2ff9e74.bin",
+      "base": 7340032,
+      "slices": 56,
+      "expected_end": 14680064,
+      "identity": "Qwen3-0.6B@group:0@cache_role:kv@cache_family:default@46b746f205641b7e27325281e5340c0aa6f88ac3783a4b302f4190f17ae6448d",
+      "exists": true,
+      "actual_bytes": 14680064,
+      "mismatches": [],
+      "match": true
+    }
+  }
+}
