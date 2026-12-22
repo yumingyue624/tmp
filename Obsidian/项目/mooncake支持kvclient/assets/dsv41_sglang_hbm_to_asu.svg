@@ -10,7 +10,7 @@
 <text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">DeepSeek-V4.1-Flash HBM -&gt; ASU 布局（SGLang Direct Linker）</text>
 <text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">sglang v0.5.23 · H200 / 默认聚合配置 · 256 token/page · KVLayout.V4 (flashmla FP8) · Indexer 强制 FP4（TP 间副本共享）</text>
 <rect x="0.0" y="96.0" width="1480.0" height="536.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
-<text x="18.0" y="122.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">HBM 布局（按 Pool × 层独立分配 Tensor，地址不保证连续；单页 Data+Scale+Pad 打包为 1 片导出；宽度按字节单调缩放）</text>
+<text x="18.0" y="122.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">HBM 布局（按 Pool × 层独立分配 Tensor，地址不保证连续；单页 Data+Scale+Pad 打包为 1 片导出）</text>
 <text x="18.0" y="186.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">C2 · L2/L8/L14</text>
 <text x="18.0" y="201.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">3 层 · 128 slot/页</text>
 <rect x="176.0" y="152.0" width="270.0" height="84.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.8" opacity="1.00"/>
@@ -61,8 +61,8 @@
 <text x="18.0" y="322.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">C1 · L20</text>
 <text x="18.0" y="337.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">1 层 · 256 slot/页</text>
 <rect x="176.0" y="288.0" width="396.0" height="84.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.8" opacity="1.00"/>
-<text x="374.0" y="325.4" fill="#1e3a8a" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L20 C1 Data · 147,456 B（2× C2）</text>
-<text x="374.0" y="342.8" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">page 0 · 256 × 576 B · FP8 NoPE + BF16 RoPE（选中）</text>
+<text x="374.0" y="325.4" fill="#1e3a8a" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L20 C1 Data · 147,456 B</text>
+<text x="374.0" y="342.8" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">page 0 · 256 × 576 B · FP8 NoPE + BF16 RoPE</text>
 <ellipse cx="192.0" cy="288.0" rx="12.0" ry="12.0" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.0" opacity="1.00"/>
 <text x="192.0" y="289.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">2</text>
 <rect x="572.0" y="288.0" width="110.0" height="84.0" rx="12.0" ry="12.0" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.4" opacity="1.00"/>
@@ -86,7 +86,7 @@
 <rect x="926.0" y="288.0" width="216.0" height="84.0" rx="12.0" ry="12.0" fill="#eef2ff" stroke="#818cf8" stroke-width="2.8" opacity="1.00"/>
 <text x="1034.0" y="319.5" fill="#3730a3" font-size="11.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L20 Indexer K · 16,384 B</text>
 <text x="1034.0" y="336.0" fill="#475569" font-size="9.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">page 0 · 256 × 64 B FP4 E2M1</text>
-<text x="1034.0" y="347.9" fill="#475569" font-size="9.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">（独立池 · 2× C2 Indexer）</text>
+<text x="1034.0" y="347.9" fill="#475569" font-size="9.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">（独立池）</text>
 <ellipse cx="942.0" cy="288.0" rx="12.0" ry="12.0" fill="#818cf8" stroke="#818cf8" stroke-width="1.0" opacity="1.00"/>
 <text x="942.0" y="289.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5</text>
 <rect x="1142.0" y="288.0" width="96.0" height="84.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.4" opacity="1.00"/>
@@ -116,8 +116,8 @@
 <text x="18.0" y="548.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">SWA · L0..L39</text>
 <text x="18.0" y="563.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">40 层 (+3 DSpark)</text>
 <rect x="176.0" y="514.0" width="396.0" height="84.0" rx="12.0" ry="12.0" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.8" opacity="1.00"/>
-<text x="374.0" y="551.4" fill="#134e4a" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">SWA Data · 147,456 B（同 C1 宽）</text>
-<text x="374.0" y="568.8" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">page 0 · 256 × 576 B · FP8 NoPE + BF16 RoPE（选中）</text>
+<text x="374.0" y="551.4" fill="#134e4a" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">SWA Data · 147,456 B</text>
+<text x="374.0" y="568.8" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">page 0 · 256 × 576 B · FP8 NoPE + BF16 RoPE</text>
 <ellipse cx="192.0" cy="514.0" rx="12.0" ry="12.0" fill="#0d9488" stroke="#0d9488" stroke-width="1.0" opacity="1.00"/>
 <text x="192.0" y="515.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">3</text>
 <rect x="572.0" y="514.0" width="110.0" height="84.0" rx="12.0" ry="12.0" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.4" opacity="1.00"/>
@@ -217,7 +217,7 @@
 <rect x="752.0" y="932.0" width="728.0" height="186.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#10b981" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
 <text x="770.0" y="957.8" fill="#065f46" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">ASU ns 5 · tenant-a_deepseek_v4_c1_indexer_pp0（1 层 · 强制 FP4 天然对齐）</text>
 <rect x="778.0" y="1018.0" width="432.0" height="68.0" rx="12.0" ry="12.0" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0" opacity="1.00"/>
-<text x="994.0" y="1047.1" fill="#065f46" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L20 Indexer · 17,408 B（34 × 512 B · 2× C2）</text>
+<text x="994.0" y="1047.1" fill="#065f46" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">L20 Indexer · 17,408 B（34 × 512 B）</text>
 <text x="994.0" y="1064.9" fill="#475569" font-size="10.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">256 slots × 68 B · 天然 512 B 对齐</text>
 <ellipse cx="800.0" cy="1086.0" rx="12.0" ry="12.0" fill="#10b981" stroke="#10b981" stroke-width="1.0" opacity="1.00"/>
 <text x="800.0" y="1087.5" fill="#ffffff" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">5</text>
