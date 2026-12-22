@@ -1,5 +1,3 @@
-# DeepSeek-V4.1-Flash 与 GLM-5.3-Flash HBM → ASU 布局分析
-
 > [!info] 口径说明
 > 本文所有配置参数、HBM 排布、Mooncake 导出切片顺序与 512 B 对齐计算，均以官方正式发布版本 **`vllm-ascend v0.30.0`** 与 **`sglang v0.5.23`** 源码及对应教程/配方为准，其中 DeepSeek-V4.1-Flash 的 vLLM-Ascend SWA 物理布局按 KVClient 的 SWA 合并映射逻辑绘制。
 
