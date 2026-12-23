@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-208.0 -36.0 1896.0 1250.0" width="1896" height="1250">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-208.0 -36.0 1896.0 1190.0" width="1896" height="1190">
 <defs>
 <marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488"/></marker>
 <marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/></marker>
 <marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3b82f6"/></marker>
 <marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#818cf8"/></marker>
 </defs>
-<rect x="-208.0" y="-36.0" width="1896.0" height="1250.0" fill="#ffffff"/>
+<rect x="-208.0" y="-36.0" width="1896.0" height="1190.0" fill="#ffffff"/>
 <rect x="0.0" y="2.0" width="5.0" height="66.0" rx="0.8" ry="0.8" fill="#818cf8" stroke="#818cf8" stroke-width="1.0" opacity="1.00"/>
 <text x="16.0" y="25.8" fill="#0f172a" font-size="28.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">DeepSeek-V4.1-Flash HBM -&gt; ASU 布局（SGLang Direct Linker）</text>
 <text x="16.0" y="58.8" fill="#475569" font-size="15.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">sglang v0.5.23 · H200 / 默认聚合配置 · 256 token/page · KVLayout.V4 (flashmla FP8) · Indexer 强制 FP4（TP 间副本共享）</text>
 <rect x="0.0" y="96.0" width="1480.0" height="536.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#64748b" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
-<text x="18.0" y="122.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">HBM 布局（按 Pool × 层独立分配 Tensor，地址不保证连续；单页 Data+Scale+Pad 打包为 1 片导出）</text>
+<text x="18.0" y="122.7" fill="#1e293b" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">HBM 布局（按 Pool × 层分配 Tensor；单页 Data+Scale+Pad 打包为 1 片导出）</text>
 <text x="18.0" y="186.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">C2 · L2/L8/L14</text>
 <text x="18.0" y="201.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">3 层 · 128 slot/页</text>
 <rect x="176.0" y="152.0" width="270.0" height="84.0" rx="12.0" ry="12.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.8" opacity="1.00"/>
@@ -110,7 +110,7 @@
 <text x="430.0" y="464.4" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">每请求独立环（FP32 kv + score），不与主 KV / SWA 复用页槽</text>
 <rect x="700.0" y="418.0" width="674.0" height="68.0" rx="12.0" ry="12.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" opacity="1.00" stroke-dasharray="8 6"/>
 <text x="1037.0" y="447.2" fill="#64748b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">请求私有状态 · 不注册到 Direct Linker（不写入 Mooncake / ASU）</text>
-<text x="1037.0" y="464.4" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">对应 vLLM Group 1；独立分配，主 KV / SWA 页内无跨池 Slab 余量</text>
+<text x="1037.0" y="464.4" fill="#475569" font-size="10.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">按请求独立分配，主 KV / SWA 页内无跨池余量</text>
 <rect x="1374.0" y="418.0" width="56.0" height="68.0" rx="8.4" ry="8.4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" opacity="1.00" stroke-dasharray="8 6"/>
 <text x="1402.0" y="454.7" fill="#334155" font-size="16.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">...</text>
 <text x="18.0" y="548.0" fill="#1e293b" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">SWA · L0..L39</text>
@@ -238,6 +238,4 @@
 <text x="-106.0" y="610.0" fill="#818cf8" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">取 C2 Indexer (4)</text>
 <polyline points="1480.0,330.0 1516.0,330.0 1516.0,1025.0 1480.0,1025.0" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linejoin="round" opacity="1.00" marker-end="url(#arrow_1)"/>
 <text x="1586.0" y="678.0" fill="#10b981" font-size="12.0" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" opacity="1.00">取 C1 Indexer (5)</text>
-<rect x="0.0" y="1142.0" width="1480.0" height="36.0" rx="9.0" ry="9.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" opacity="1.00"/>
-<text x="14.0" y="1162.5" fill="#334155" font-size="12.5" font-family="'Nunito', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="start" opacity="1.00">注：B200/GB300 PD 默认走 flashmla_mega（KVLayout.V41 + V41_FP4），SWA=135,168 B、C1=73,728 B、C2=36,864 B，5 个 namespace 均天然 512 B 对齐；开启 --enable-encoder-swa-bounded-replay 时省略 swa。</text>
 </svg>

@@ -771,3 +771,149 @@ PR 5：GLM-5.3-Flash 混合 KDA+DSA 架构 + CLI 工具链与部署文档闭环�
    - **端到端核对（PR 3 ~ PR 5）**：涉及模型展开的批次，需结合对应引擎的真实布局或实机 `vllm-ascend -> Mooncake ExternalStoreBackend=kvclient -> KVClient -> FakeBackend` 链路核对 `(namespace, rawOffset, length)` 逐片命中与冷重启读回，确保离线计算、运行时映射与实机传输三端一致。
 
 
+
+
+---
+
+## 7. KVClient 512B 对齐与 SWA 合并调用关系
+
+以下按 [PR #1980](https://github.com/ModelEngine-Group/unified-cache-management/pull/1980) 和 [PR #2026](https://github.com/ModelEngine-Group/unified-cache-management/pull/2026) 的代码整理。**初始化时计算布局并建表，在线请求按表转换偏移，离线工具复用同一套布局和容量计算。** 调用树中同级函数从上到下执行，标有模型或引擎名称的分支按配置选择。
+
+### 7.1 初始化：从配置文件到三张表
+
+入口在 `src/client/kv_client_impl.cc`，初始化流程在 `src/common/layout/kv_offset_map.cc`。本章文件路径均相对于 `kv_semantics/`。
+
+```text
+KvClientImpl::Init()                          初始化客户端
+├── InitModelLayout()                         初始化模型布局和查询长度
+│   ├── BuildModelConfigFromAttrs()           将 model.* 解析为 KvModelConfig
+│   │   ├── ParseModelConfigField()           解析单个配置项并转换类型
+│   │   └── ValidateModelConfig()             检查必填项和基础参数
+│   ├── ResolveModelSpec()                    查找内置模型规格并校验配置
+│   ├── BuildSwaNamespaceRemaps()             记录 SWA 源组在共享对象中的位置
+│   ├── ComputeKvOffsetMaps()                 为各物理 Namespace 生成偏移表
+│   │   ├── ComputeModelLayout()             展开有序的 Slice 长度列表
+│   │   └── BuildOffsetMaps()                将逻辑偏移与物理偏移配对
+│   │       ├── HashNamespace()              将 Namespace 名称转换为 gnsid
+│   │       └── ComputeNamespaceSize()       计算物理容量和各 Slice 的起点
+│   └── 填充 valueSizesByGnsid_               记录各 Namespace 和源组的逻辑长度
+└── CreateDefaultKeyResolver()                按推理引擎创建 Key 解析器
+```
+
+上图展示 `client.enable_offset_mapping=true` 的路径。关闭时，`InitModelLayout()` 使用 `client.namespace_value_sizes` 中手工配置的容量，跳过模型解析、SWA 合并和对齐建表，读写沿用调用方传入的偏移。
+
+| 初始化产物 | 查找条件 | 运行时用途 |
+|---|---|---|
+| `namespaceRemapper_` | 源组 gnsid | 找到目标 gnsid、组内数据在目标对象中的逻辑起点和源组长度 |
+| `offsetMaps_` | 目标 gnsid + 逻辑偏移 | 找到 `asuOffset` 和 `expectedLength`，用于读写校验和偏移转换 |
+| `valueSizesByGnsid_` | 重映射前的 gnsid | 向 Query 调用方返回对应的逻辑长度 |
+
+### 7.2 ResolveModelSpec()：确定模型规格和支持范围
+
+文件为 `src/common/layout/model_spec.cc`。`KvModelConfig` 描述本次部署的参数，例如 Block Size、缓存类型、PP 和 MTP 层数。`ModelGeometrySpec` 描述模型固有的层数、维度、源层分布和引擎能力。`ResolveModelSpec()` 根据模型名取出后者，检查前者能否与其配合使用。
+
+```text
+ResolveModelSpec(engine, modelConfig, outSpec)
+├── GetModelSpec()                            按模型名选取内置规格
+│   ├── BuildGlmDsaSpec()                     GLM-5.2 / 5.3 的 DSA 维度和 Indexer 层
+│   ├── BuildGlmFlashSpec()                   GLM-5.3-Flash 的 KDA、DSA 和层分布
+│   └── BuildDeepseekV41FlashSpec()           DeepSeek 的 KV 源层、压缩比和候选源层
+├── ValidateEngineSupport()                   检查 Layerwise、Direct Linker 和 dtype 要求
+├── ValidatePipeline()                        检查 PP 支持范围、分段数和总层数
+└── ValidateModelOptions()                    检查 MTP 层数，再按引擎校验
+    ├── ValidateVllmOptions()                 校验设备、Block 对齐及模型缓存选项
+    └── ValidateSglangOptions()               校验缓存类型、布局及注意力后端
+```
+
+例如，vLLM-Ascend 的 DeepSeek-V4.1-Flash 配置若开启 `use_layerwise`，会在 `ValidateEngineSupport()` 返回不支持。全部校验通过后，`outSpec` 指向内置规格，供 SWA 映射和模型布局计算共同使用。
+
+### 7.3 布局计算：从模型规格到 512B 物理偏移
+
+#### 按引擎和模型展开 Slice
+
+文件为 `src/common/layout/model_layout.cc`。`ComputeModelLayout()` 输出一组 `NamespaceSlicePlan`，每项包含 `namespaceName` 和按实际传输顺序排列的 `sliceLengths`。
+
+```text
+ComputeModelLayout()
+├── ExpandVllmLayout()                        分派 vLLM-Ascend 布局
+│   ├── ExpandVllmDsa()                       GLM-5.2 / 5.3 主 KV 与混合精度 Indexer
+│   ├── ExpandVllmHybridKdaDsa()              GLM-5.3-Flash 的 DSA、KDA 和 Indexer
+│   └── ExpandVllmDsv4()                      DeepSeek 的 Long KV、Indexer 和合并后 SWA
+└── ExpandSglangLayout()                      分派 SGLang 布局并追加共享预热对象
+    ├── ExpandSglangDsa()                     展开 GLM-5.2 / 5.3 的缓存池
+    └── ExpandSglangDsv4()                    按压缩比展开 DeepSeek 的 KV、Indexer 和 SWA 池
+        └── ComputeSglangDsv4PageBytes()      按后端、布局和槽位数计算页大小
+```
+
+#### 把逻辑偏移映射到物理偏移
+
+`ComputeNamespaceSize()` 校验 Slice 长度和协议上限，将每个 Slice 的起点对齐到 512B，最后一片尾部不补齐。`BuildOffsetMaps()` 同时累加原始长度，将每个原始起点映射到 `OffsetMapEntry{asuOffset, expectedLength}`。
+
+| Slice | 长度（B） | 原始起点（B） | ASU 起点（B） |
+|---|---:|---:|---:|
+| Main KV | 83,968 | 0 | 0 |
+| Indexer K | 16,384 | 83,968 | 83,968 |
+| Indexer Scale | 256 | 100,352 | 100,352 |
+| 下一层 Main KV | 83,968 | 100,608 | 100,864 |
+
+上例中，Scale 后需要补 256B。若对象仅含这四片，Query 返回的逻辑长度 `logicalSizeBytes` 为 184,576 B，ASU 需要的物理容量 `valueSizeBytes` 为 184,832 B。
+
+### 7.4 在线请求：先合并 SWA，再转换偏移
+
+#### Store / Load
+
+```text
+StoreAsync() / LoadAsync()
+└── KvClientImpl::SubmitAsync(vector<KVBuffer>)
+    ├── KeyResolver::Resolve()                解析引擎 Key，得到源 gnsid 和 Block Key
+    │   └── ParseEngineKey()                  按引擎规则拆解字符串 Key
+    ├── NamespaceRemapper::RemapGnsidAndOffset()
+    │                                         校验源组边界，切换 gnsid 并加上组起点
+    ├── OffsetMapAligner::AlignEntry()        校验 Slice 起点和长度，替换为 ASU 偏移
+    └── taskManager_.Submit()                 登记任务，随后入队
+        ↓
+    KvClientImpl::WorkerLoop()                取出任务并交给后续路由和传输流程
+        ↓
+    ASU
+```
+
+以 vLLM-Ascend、DeepSeek-V4.1-Flash、A2、Block Size 128、无 MTP 为例。`BuildSwaNamespaceRemaps()` 将 Group 2～11 映射到同一个 `tenant-a_swa_pp0` 对象。每组 4 层，每层 131,072 B，因此 Group 3 从第二段开始。
+
+```text
+输入                   tenant-a_group3_pp0，组内 offset = 0
+RemapGnsidAndOffset()  tenant-a_swa_pp0，逻辑 offset = 0 + 524288
+AlignEntry()           tenant-a_swa_pp0，物理 offset = 524288
+```
+
+这里的 SWA Slice 已满足 512B 对齐，所以最后一步只校验，偏移值保持不变。没有源组映射时，`RemapGnsidAndOffset()` 保留原 gnsid 和偏移。
+
+#### Query / Delete
+
+```text
+QueryAsync() / DeleteAsync()
+└── KvClientImpl::SubmitAsync(vector<CacheKey>)
+    ├── KeyResolver::Resolve()                解析源 gnsid 和 Block Key
+    ├── valueSizesByGnsid_.find()             仅 Query，先取源组逻辑长度
+    ├── NamespaceRemapper::RemapGnsids()      将源组切换到共享对象的 gnsid
+    └── taskManager_.Submit()                 登记任务，随后入队
+```
+
+Query 和 Delete 都不传 Slice 偏移，因此跳过 `AlignEntry()`。上例中 Query 查询共享对象的存在性，向 Group 3 返回的长度是 **524,288 B**，整个 SWA 对象的物理容量是 **5,242,880 B**。
+
+### 7.5 离线工具：计算 ASU Namespace 容量
+
+入口为 `tools/kv_ns_size_cli.cc`。执行 `kv_ns_size_tool --config kv_test_aicpu.conf` 时，工具直接复用布局和容量计算函数，无需初始化客户端或连接 ASU。
+
+```text
+main()
+├── LoadToolConfig()                          读取 inference.engine 和 model.*
+├── CollectNamespaceSizes()                   按布局顺序收集各 Namespace 的物理容量
+│   ├── BuildModelConfigFromAttrs()           解析部署配置
+│   ├── ResolveModelSpec()                    获取并校验内置模型规格
+│   ├── ComputeModelLayout()                  生成物理 Namespace 的 Slice 列表
+│   ├── HashNamespace()                       检查重复名称及 gnsid 冲突
+│   └── ComputeNamespaceSize()                只取物理容量，省去逐片偏移表
+└── 输出 namespace:value_size                 每行一个 Namespace，单位为字节
+```
+
+`ExpandVllmDsv4()` 已经生成合并后的 SWA 布局，因此 CLI 直接输出 `tenant-a_swa_pp0` 的总容量。只有在线请求需要把源 Group 定位到共享对象内的具体位置。

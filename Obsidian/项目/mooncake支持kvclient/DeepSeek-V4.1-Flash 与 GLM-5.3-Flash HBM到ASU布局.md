@@ -66,6 +66,7 @@
 > A5 自动启用 `uses_a5_packed_cache() == True`（packed FP4/MXFP8）：
 > - Group 0：C2 层为 `4,096 B` K + `256 B` Scale（**+256 B 补齐**）+ `20,480 B` Long KV（×3）；C1 层（L20）为 `8,192 B` K + `512 B` Scale + `8,704 B` `k_cache_folded` + `40,960 B` Long KV，13 片合计 `133,632 B`（原始 `132,864 B` + 补齐 `768 B`）。
 > - SWA 每层为 `69,632 B`（`128 × 544 B`），40 层合并 `2,785,280 B`（含 3 层 DSpark 为 `2,994,176 B`），天然 512 B 对齐；且 Slot 3 步长改由 SWA `69,632 B` 决定（L20 有效数据 `58,368 B`，页尾产生 `11,264 B` Slab 余量）。
+> - 说明：`v0.30.0` 950DT (A5) 官方教程验证的是 Memcache 池，下方 A5 布局图的 ASU 部分按 KVClient 512 B 对齐与 SWA 合并规则推导。
 
 ![DeepSeek-V4.1-Flash HBM -> ASU 布局（vLLM-Ascend · A5 / 950DT）](assets/dsv41_vllm_a5_hbm_to_asu.svg)
 
@@ -125,6 +126,7 @@
   - `PoolName.KV`（11 层各独立 Tensor）：TRTLLM raw FP8 NoPE，`256 × 512 = 131,072 B/页`；
   - `PoolName.INDEXER`（11 层各独立 `IndexKeyCache` Tensor，`kpool=4`）：单页 `[64×128 B FP8 K | 64×4 B FP32 Scale]` = `8,448 B/页`；
   - `PoolName.MAMBA`（34 层，TP4 分片）：常规路径下为 `temporal`（`[34, size+1, 16, 128, 128]` FP32，单 slot `1,048,576 B/层`）与 `conv`（`[34, size+1, 3, 6144]` BF16，单 slot `36,864 B/层`）各分配 **1 块整 Tensor**，各层为其切片 view。
+  - 若为 **H200 BF16 TP8** 配置，主 KV 为 `262,144 B/层`、`temporal` 为 `524,288 B/层`、`conv` 为 `18,432 B/层`，Indexer 仍为 `8,448 B/层`（512 B 对齐需补 `256 B`）。
 
 ---
 
